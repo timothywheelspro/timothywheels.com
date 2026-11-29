@@ -55,21 +55,36 @@ cover:
 - Every image and clip gets alt text or a label that describes everything readable in it.
 
 ### Short video clips (to keep readers on the page)
-Use the shortcode, never a raw `<video>` tag:
+Clips play while at least half of them is on screen and pause when the reader scrolls past. The script is `layouts/partials/video-autoplay.html`, loaded site-wide from `extend_footer.html`, and it acts on any `<video data-autoplay-visible>`. It never restarts a clip the reader paused or one that finished without looping, and it never autoplays for readers with "reduce motion" on (they see the poster and can press play).
+
+**In a post**, use the shortcode, never a raw `<video>` tag:
 
 ```
 {{< essay-video src="/images/blog/<slug>-clip.mp4" poster="/images/blog/<slug>-card.png" label="What the clip shows" >}}
 ```
 
-Optional: `caption="Text under the clip"`, `maxwidth="540px"` (default 540px). The shortcode (`layouts/shortcodes/essay-video.html`) autoplays muted, loops, and plays inline on phones.
+Readers get play/pause/replay controls. Optional: `loop="false"` (plays once; reader can replay), `caption="Text under the clip"`, `maxwidth="540px"` (default 540px).
+
+**As a blog-list cover**, add `video` under `cover` in the frontmatter. `cover.image` stays: it's the poster and the link-preview image (LinkedIn, Facebook and iMessage can't show MP4).
+
+```yaml
+cover:
+  video: "/images/blog/<slug>-cover.mp4"
+  image: "/images/blog/<slug>-cover.png"
+  alt: "Plain description"
+  relative: false
+```
+
+The override is `layouts/partials/cover.html`: PaperMod's original (theme commit 1181196) with a video branch on top. Cover videos have no controls, because each card is a whole-card link. Post pages using `layout: essay` don't show the cover at all; the essay header is drawn by `layouts/blog/essay.html`.
 
 Clip rules:
 - 6–15 seconds, silent, H.264, `yuv420p`, `-movflags +faststart`, 30 fps.
 - Under ~5 MB (Code Yellow's 10 s clip is 260 KB). Cloudflare Pages rejects any file over 25 MiB. No Git LFS.
-- 4:5 (1080×1350) works on the blog and doubles as an Instagram/Facebook Reel. Use 9:16 (1080×1920) only for a TikTok-first cut.
+- In-post clips: 4:5 (1080×1350), which doubles as an Instagram/Facebook Reel. **Cover clips: 16:9 (1600×900)**, to match the other cards on the blog list.
 - Poster = the post's static card, or the clip's final frame.
 - Re-encode an oversized clip: `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 26 -vf "scale='min(1080,iw)':-2" -pix_fmt yuv420p -movflags +faststart -an out.mp4`
 - Place a clip where it previews or reinforces the exercise. Don't put one next to the identical still image.
+- Comic pages (`layouts/comics/`) have their own video and sound handling. Don't apply these rules there.
 
 ## Publishing flow
 1. `cd ~/Contruil/_personal/timothywheels.com && git checkout main && git pull`

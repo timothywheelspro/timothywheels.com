@@ -1,14 +1,15 @@
 {{- /*
-  essay-video: short silent clip that autoplays, loops and plays inline (phones included).
+  essay-video: short silent clip that plays while it's on screen and pauses when the reader scrolls past.
+  Readers get play/pause/replay controls. Script: partials/video-autoplay.html (loaded site-wide from extend_footer.html).
   Usage in a post:
     {{< essay-video src="/images/blog/my-clip.mp4" poster="/images/blog/my-poster.png" label="What the clip shows" >}}
-  Optional: caption="Text under the clip"  maxwidth="540px" (default 540px)
+  Optional: loop="false" (play once; reader can replay)  caption="Text under the clip"  maxwidth="540px" (default)
 */ -}}
 {{- $src := .Get "src" -}}
 {{- $label := .Get "label" | default "Short video clip" -}}
 {{- $max := .Get "maxwidth" | default "540px" -}}
 <figure class="essay-video" style="margin:2rem auto;max-width:{{ $max }};">
-  <video src="{{ $src | relURL }}"{{ with .Get "poster" }} poster="{{ . | relURL }}"{{ end }} autoplay muted loop playsinline preload="metadata" aria-label="{{ $label }}" style="width:100%;height:auto;display:block;border-radius:6px;"></video>
+  <video src="{{ $src | relURL }}"{{ with .Get "poster" }} poster="{{ . | relURL }}"{{ end }} data-autoplay-visible controls muted playsinline{{ if ne (.Get "loop") "false" }} loop{{ end }} preload="metadata" aria-label="{{ $label }}" style="width:100%;height:auto;display:block;border-radius:6px;"></video>
   {{- with .Get "caption" }}
   <figcaption style="text-align:center;font-size:0.85em;opacity:0.7;margin-top:0.5rem;">{{ . }}</figcaption>
   {{- end }}

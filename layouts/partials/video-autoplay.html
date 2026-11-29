@@ -1,0 +1,31 @@
+{{- /* Plays any <video data-autoplay-visible> while at least half of it is on screen and pauses it when it scrolls away.
+       Respects "reduce motion" (never autoplays), and never restarts a clip the reader paused or that finished without looping.
+       Used by the essay-video shortcode and by video covers (cover.video). Loaded once from extend_footer.html. */ -}}
+<script>
+(function () {
+  var vids = document.querySelectorAll("video[data-autoplay-visible]");
+  if (!vids.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  vids.forEach(function (v) {
+    v.muted = true;
+    v._auto = false; v._userPaused = false;
+    v.addEventListener("pause", function () { if (!v._auto && !v.ended) v._userPaused = true; v._auto = false; });
+    v.addEventListener("play", function () { if (!v._auto) v._userPaused = false; v._auto = false; });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        if (v.paused && !v._userPaused && !(v.ended && !v.loop)) {
+          v._auto = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { v._auto = false; });
+        }
+      } else if (!v.paused) {
+        v._auto = true; v.pause();
+      }
+    });
+  }, { threshold: [0, 0.5] });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
