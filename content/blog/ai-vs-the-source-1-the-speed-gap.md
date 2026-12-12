@@ -3,6 +3,7 @@ title: "AI vs. the Source #1: The Speed Gap"
 author: "Timothy Wheels | Awareness In Action"
 slug: "ai-vs-the-source-1-the-speed-gap"
 description: "Maryland declared a state of emergency. Its unemployment portal is still offline, and people who just lost their jobs are waiting to file."
+summary: "Maryland declared a state of emergency. Its unemployment portal is still offline, and people who just lost their jobs are waiting to file."
 date: 2026-12-12
 draft: false
 layout: essay
