@@ -9,8 +9,9 @@ layout: essay
 ghost: "SPEED"
 series: ["Awareness In Action"]
 cover:
+  video: "/images/blog/ai-vs-the-source-1-the-speed-gap-cover.mp4"
   image: "/images/blog/ai-vs-the-source-1-the-speed-gap-cover.png"
-  alt: "Cover reading “AI vs. the Source #1: The Speed Gap” on a dark background with a cyan accent."
+  alt: "Cover reading “AI vs. the Source #1: The Speed Gap” and “Awareness In Action.” A cyan clock sits behind a claims form marked “Portal Offline,” on a dark background. In the video, the clock’s hands spin fast and settle while the badge pulses."
   relative: false
 ---
 
