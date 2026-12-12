@@ -14,8 +14,6 @@ cover:
   relative: false
 ---
 
-*Maryland declared a state of emergency. Its unemployment portal is still offline, and people who just lost their jobs are waiting to file.*
-
 **By Timothy Wheels | Awareness In Action**
 
 For a while now, I’ve been watching the news with an AI riding along. A clip plays, a summary panel opens beside it, and I ask it questions while the anchors talk. Faster than reading three articles. That was the idea, anyway.
@@ -49,7 +47,7 @@ There’s a separate risk on a longer clock. A powerful enough quantum computer 
 - **The count.** CNN’s graphic credited AP and said “Portals in 9 states offline as of last night.” Right below it, Gemini said “at least nine states forced to take their portals offline.” AP saw outages in at least nine states. Its source linked at least seven shutdowns to the attacks, and AP couldn’t tie every outage it observed to the attacks. The word “forced” gave the whole count a cause. [AP reporting via SecurityWeek](https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/)
 - **The name.** In the MI6 segment, Gemini’s summary called the chief “Blaise Meravelli.” A later frame from the same clip showed CNN’s caption with “Blaise Metreweli,” the spelling in the official transcript. [Official Doha Forum transcript](https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026)
 
-- **The summary that held up.** In the Fox 5 clip, Gemini kept the words “massively obsolete” from tech reporter William Antonelli. It kept his point, too. [Fox 5 DC](https://youtu.be/dtFJpBGf77o) Skilled government IT teams can be responsible for systems and data that go back decades. Replacing a system means keeping those records usable while people still depend on the service.
+- **The summary that held up.** In the Fox 5 clip, Gemini kept the words “massively obsolete” from tech reporter William Antonelli. It kept his point, too. Skilled government IT teams can be responsible for systems and data that go back decades. Replacing a system means keeping those records usable while people still depend on the service. [Fox 5 DC](https://youtu.be/dtFJpBGf77o)
 
 Small edits to the words on screen change what I can verify. One word turned an outage count into a claim about what caused it. A few letters changed what I’d type to find the speech.
 
