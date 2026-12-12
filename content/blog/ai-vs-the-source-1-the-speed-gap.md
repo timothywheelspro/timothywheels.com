@@ -49,6 +49,8 @@ There’s a separate risk on a longer clock. A powerful enough quantum computer 
 
 - **The summary that held up.** In the Fox 5 clip, Gemini kept the words “massively obsolete” from tech reporter William Antonelli. It kept his point, too. Skilled government IT teams can be responsible for systems and data that go back decades. Replacing a system means keeping those records usable while people still depend on the service. [Fox 5 DC](https://youtu.be/dtFJpBGf77o)
 
+{{< essay-video src="/images/blog/ai-vs-the-source-1-the-speed-gap-clip.mp4" poster="/images/blog/ai-vs-the-source-1-the-speed-gap-card.png" label="Animated card. CNN graphic, citing AP: “Portals in 9 states offline as of last night.” Gemini in YouTube: “at least nine states forced to take their portals offline,” with the word “forced” highlighted. Then, What AP established: outages in at least 9 states; at least 7 linked to the attacks; not every outage tied to the attacks. Closing line: Check the summary. Then check the source." caption="CNN’s graphic credits AP. Gemini’s wording adds a cause." >}}
+
 Small edits to the words on screen change what I can verify. One word turned an outage count into a claim about what caused it. A few letters changed what I’d type to find the speech.
 
 I’d been treating the summary like a shortcut back to the source. It was another layer between the story and what I was about to repeat. In the Fox 5 clip, it helped me carry the expert’s point forward. On encryption, it took one more question to get to what the evidence actually showed.
