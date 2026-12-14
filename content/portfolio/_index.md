@@ -55,6 +55,16 @@ A recovery exercise built with Python and SQLite using synthetic temperature rea
 
 The application returned **28 of 28 expected readings** after cutover. The drill rebuilt the pre-deploy state in a separate database from a SQLite checkpoint and event journal, replayed the four valid readings that arrived after the deployment, and verified the recovered data row by row.
 
+<details class="portfolio-recovery" id="lab-recovery-steps">
+  <summary>See the recovery steps</summary>
+  <ol>
+    <li><strong>24 before the deploy.</strong> Three synthetic sensors had eight readings each.</li>
+    <li><strong>16 after the bad deploy.</strong> The faulty migration deleted all eight historical readings from one sensor.</li>
+    <li><strong>24 in the restored copy.</strong> The drill copied a checkpoint and replayed the journal through the last good event, rebuilding the original readings in a separate database.</li>
+    <li><strong>28 after replay.</strong> The drill replayed four valid readings that arrived after the deploy, then verified every reading before switching the application to the recovered database. <a href="https://github.com/timothywheelspro/iot-recovery-lab/blob/main/evidence/verified-run/RESULTS.md">See the recovery evidence.</a></li>
+  </ol>
+</details>
+
 **[View the lab on GitHub →](https://github.com/timothywheelspro/iot-recovery-lab)** · [Verified recovery results](https://github.com/timothywheelspro/iot-recovery-lab/blob/main/evidence/verified-run/RESULTS.md)
 
 ---
