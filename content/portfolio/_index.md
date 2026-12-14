@@ -46,6 +46,19 @@ An offline-first study app for IT certification exams, built while preparing for
 
 ---
 
+## Engineering Projects
+
+### IoT Telemetry Recovery Lab
+*Local SQLite drill · December 2026*
+
+A recovery exercise built with Python and SQLite using synthetic temperature readings from three sensors. A simulated bad deployment deleted eight readings from one sensor.
+
+The application returned **28 of 28 expected readings** after cutover. The drill rebuilt the pre-deploy state in a separate database from a SQLite checkpoint and event journal, replayed the four valid readings that arrived after the deployment, and verified the recovered data row by row.
+
+**[View the lab on GitHub →](https://github.com/timothywheelspro/iot-recovery-lab)** · [Verified recovery results](https://github.com/timothywheelspro/iot-recovery-lab/blob/main/evidence/verified-run/RESULTS.md)
+
+---
+
 ## Certifications & Credentials
 
 ### Leadership
