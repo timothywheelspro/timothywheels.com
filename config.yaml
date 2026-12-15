@@ -2,6 +2,8 @@ baseURL: "https://timothywheels.com/"
 languageCode: "en-us"
 title: "Timothy Wheels"
 theme: "PaperMod"
+ignoreFiles:
+  - 'content/music/README\.md$'
 
 params:
   author: "Timothy Wheels"
