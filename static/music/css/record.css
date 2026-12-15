@@ -101,10 +101,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 #siteMenu{display:none}
 @media(max-width:950px){
-  .player-ready .site-chrome .site-chrome__inner{padding:.18rem 0;gap:0 .25rem}
-  .player-ready #siteMenu{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;font:400 .75rem var(--chrome-mono);letter-spacing:.06em;text-transform:uppercase}
+  .menu-ready .site-chrome .site-chrome__inner{padding:.18rem 0;gap:0 .25rem}
+  .menu-ready #siteMenu{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;font:400 .75rem var(--chrome-mono);letter-spacing:.06em;text-transform:uppercase}
   #siteMenu svg{color:var(--chrome-cyan)}
-  .player-ready #siteMenu[aria-expanded=false] + nav{display:none}
+  .menu-ready #siteMenu[aria-expanded=false] + nav{display:none}
   #siteLinks{flex-basis:100%}
   .site-chrome #siteLinks ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem 1rem;padding:.35rem 0 .65rem}
   .site-chrome #siteLinks a{display:block;padding:.65rem 0;font-size:.78rem}
@@ -169,7 +169,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .back-brand{display:flex;justify-content:space-between;font-size:max(.69rem,2.7cqw);text-transform:uppercase;color:var(--mint)}
 .back h2{font:400 10cqw/1 Anton,sans-serif;text-transform:uppercase;margin-top:2.8cqw}
 .back-hint{font-size:max(.82rem,3.4cqw)}
-#cuts{margin:1.5cqw 0}
+#cuts{margin:1.5cqw 0;min-height:0;overflow-y:auto;scrollbar-width:thin}
 #cuts button{border-top:1px solid #ffffff44;width:100%;height:8.7cqw;display:flex;align-items:center;justify-content:space-between;font-size:max(.86rem,4.3cqw);font-weight:600}
 #cuts button:is(:hover,:focus-visible,.on){color:var(--mint)}
 #cuts time{font:400 max(.75rem,3.2cqw)/1 Mono,monospace}
@@ -179,8 +179,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .copy{width:100%;max-width:40rem;justify-self:start}
 .eyeline{gap:1rem;font:400 clamp(.82rem,1.04vw,1.125rem)/1.4 Mono,monospace;text-transform:uppercase;letter-spacing:.13em}
 .eyeline b{background:var(--mint);color:var(--ink);font-weight:700;padding:.2em .62em;letter-spacing:.08em;transform:rotate(-2.7deg)}
-#title{font:400 min(8.03vw,14vh,9.6rem)/1.015 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.035em;margin:.21em 0 .39em -.018em;white-space:nowrap}
-#title span{position:relative}
+#title{font:400 min(8.03vw,14vh,9.6rem)/1.015 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.035em;margin:.21em 0 .39em -.018em;overflow-wrap:anywhere}
+#title span{position:relative;display:inline-block;max-width:100%}
 .marker{position:absolute;bottom:-.082em;left:-5%;width:114%;height:.28em;fill:var(--mint);transform:rotate(-2deg);mix-blend-mode:multiply}
 .quote{font:490 clamp(1.15rem,1.55vw,1.75rem)/1.39 DM,sans-serif;letter-spacing:-.026em;max-width:19.5em;min-height:2.78em;text-wrap:balance}
 .player{gap:1.4rem;width:100%;margin:clamp(1.55rem,3.8vh,2.65rem) 0 1.16rem}
@@ -218,6 +218,7 @@ noscript details p{margin:.5rem 0}
 #notes{position:relative}
 #notes:before{position:absolute;top:-12px;width:100%;height:14px;content:"";background:#131412;clip-path:polygon(0 20%,2% 40%,4% 35%,6% 58%,9% 36%,11% 42%,15% 29%,19% 59%,21% 44%,23% 58%,27% 45%,28% 61%,29% 36%,32% 51%,35% 21%,38% 32%,42% 8%,46% 58%,49% 43%,51% 63%,54% 36%,57% 55%,58% 30%,63% 28%,67% 58%,71% 33%,75% 19%,80% 32%,82% 17%,86% 43%,88% 24%,92% 39%,94% 61%,97% 42%,100% 49%,100% 100%,0% 100%)}
 #notes .inner{display:grid;grid-template-columns:1.26fr .92fr;gap:7%;align-items:center;padding:clamp(5rem,8.7vw,10rem) 4vw}
+#notes .inner.text-only{grid-template-columns:1fr;max-width:57rem}
 .note-copy h2{font:400 clamp(4.3rem,8vw,9rem)/.99 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.035em;margin:.34em 0}
 .note-copy h2 span{color:var(--mint)}
 .note-copy p:not(.eyeline){font-size:clamp(1.08rem,1.45vw,1.52rem);line-height:1.52;margin-top:1em;max-width:30em;color:#efeadddf}
@@ -251,7 +252,7 @@ noscript details p{margin:.5rem 0}
 .lyric-top,.lyric-foot{flex:none;padding:1.45rem 2rem;justify-content:space-between}
 .lyric-top{border-bottom:1px solid #fff3}
 .lyric-top p,#lines h3{color:var(--mint);font:400 .8125rem Mono,monospace;letter-spacing:.1em;text-transform:uppercase}
-.lyric-top h2{font:400 2.2rem/1.25 Anton,sans-serif;text-transform:uppercase;margin-top:.3rem}
+.lyric-top h2{overflow-wrap:anywhere;font:400 2.2rem/1.25 Anton,sans-serif;text-transform:uppercase;margin-top:.3rem}
 #closeLyrics,.lyric-foot button,.mini button{border-radius:50%;height:2.9rem;width:2.9rem;border:1px solid #fff5;flex:none}
 .lyric-foot{border-top:1px solid #fff3;justify-content:start;gap:1rem}
 .lyric-foot button,.mini [data-play]{background:var(--mint);color:var(--ink);border:none}
@@ -302,7 +303,10 @@ noscript details p{margin:.5rem 0}
   .eyeline{font-size:.78rem;gap:.88rem}
   #title{font-size:min(13.35vw,5rem);letter-spacing:-.035em;margin:.27em 0 .46em;line-height:1.1}
   #title br{display:none}
-  #title span{margin-left:.17em}
+  #title span{margin-left:.17em;max-width:calc(100% - .17em)}
+  #title span:only-child{margin-left:0;max-width:100%}
+  .marker{left:-3%;width:107%}
+  #top nav:not(:has(.nav-mic)) #topLyrics{display:block}
   .quote{font-size:clamp(1.05rem,4.36vw,1.25rem);max-width:24em;min-height:2.78em}
   .player{margin:1.3rem 0 .9rem;gap:1rem}
   .transport{width:3.55rem}

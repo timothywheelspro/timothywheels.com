@@ -1,19 +1,5 @@
-{{- $trackSlug := .Params.track | default (cond (ne .File nil) .File.ContentBaseName "") -}}
-{{- $track := "" -}}
-{{- if and $trackSlug site.Data.music site.Data.music.tracks -}}
-  {{- $track = index site.Data.music.tracks $trackSlug -}}
-{{- end -}}
-{{- if not $track -}}
-  {{- errorf "Music track data file missing: expected data/music/tracks/%s.json" $trackSlug -}}
-{{- end -}}
-
-{{- /* Build-time rights gate: no track goes live until its rights block is complete.
-       Repository data is public. Keep receipts and personal details outside this repository. */ -}}
-{{- $rights := $track.rights -}}
-{{- if not (and $rights $rights.lyricsAuthor $rights.musicProduction $rights.proofOnFile) -}}
-  {{- errorf "Music track %q cannot be published: incomplete rights block in data/music/tracks/%s.json (requires lyricsAuthor, musicProduction, and proofOnFile)." $trackSlug $trackSlug -}}
-{{- end -}}
-
+{{- $track := partial "music/track.html" . -}}
+{{- $hasSideB := and $track.sideB (ne $track.sideB.enabled false) $track.sideB.prompts -}}
 {{- $pageTitle := printf "%s • %s by %s | %s" $track.series $track.title $track.artist site.Title -}}
 {{- $pageDesc := .Description | default $track.description | default site.Params.description -}}
 {{- $ogImg := "" -}}
@@ -75,50 +61,20 @@
   {{- end }}
   <link rel="stylesheet" href="/music/css/record.css">
   <link rel="stylesheet" href="/music/css/mic.css">
+  <script defer src="/music/js/menu.js"></script>
   <script defer src="/music/js/record.js"></script>
   <script defer src="/music/js/mic.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <div class="site-chrome" role="banner">
-    <div class="site-chrome__inner">
-      <a class="site-chrome__brand" href="{{ "/" | relURL }}">
-        <span>TIMOTHY WHEELS</span>
-        <span class="site-chrome__tag">Music</span>
-      </a>
-      <button type="button" id="siteMenu" aria-controls="siteLinks" aria-expanded="false">Menu <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 5h14M1 11h14"/></svg></button>
-      <nav id="siteLinks" aria-label="Site navigation">
-        <ul class="site-chrome__nav">
-          {{- range site.Menus.main }}
-          <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
-          {{- end }}
-        </ul>
-      </nav>
-    </div>
-  </div>
-
-  <svg viewBox="0 0 0 0" width="0" height="0" aria-hidden="true" style="position:absolute">
-    <defs>
-      <symbol id="badge" viewBox="0 0 50 50"><circle cx="25" cy="25" r="24" fill="#141412"/><circle cx="25" cy="25" r="9.3" fill="#00e5c8"/><circle cx="25" cy="25" r="2.4" fill="#141412"/><path d="M6 24A19 19 0 0 1 22 6M10 24A15 15 0 0 1 22 10M44 26A19 19 0 0 1 28 44M40 26A15 15 0 0 1 28 40" stroke="#f4efdf" stroke-width="1.1" fill="none"/></symbol>
-      <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8a1.3 1.3 0 0 1 2-1.1l13 8.2a1.27 1.27 0 0 1 0 2.2L8 21.3a1.3 1.3 0 0 1-2-1.1Z" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5Z" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
-      <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
-      <symbol id="lyricIcon" viewBox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h9"/></symbol>
-      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-      <symbol id="turn" viewBox="0 0 24 24"><path d="M3.5 9a9 9 0 0 1 15-3l1.8 2M20.3 3v5h-5M20.5 15a9 9 0 0 1-15 3l-1.8-2m0 5v-5h5"/></symbol>
-      <symbol id="voice" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></symbol>
-      <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
-    </defs>
-  </svg>
+  {{ partial "music/header.html" . }}
+  {{ partial "music/icons.html" . }}
 
   <header id="top" class="shell">
-    <a class="mast" href="#top"><svg aria-hidden="true"><use href="#badge"/></svg><span>{{ upper $track.series }}</span></a>
+    <a class="mast" href="/music/" aria-label="On the Record collection"><svg aria-hidden="true"><use href="#badge"/></svg><span>{{ upper $track.series }}</span></a>
     <nav aria-label="Track sections">
       <button type="button" id="topLyrics" data-lyrics>Lyrics</button>
-      <a href="#notes">Liner notes</a>
-      {{- if and $track.sideB (ne $track.sideB.enabled false) }}
+      {{ with $track.linerNotes }}<a href="#notes">Liner notes</a>{{ end }}
+      {{- if $hasSideB }}
       <a class="nav-mic" href="#mic"><svg class="icon" aria-hidden="true"><use href="#voice"/></svg>Take the mic</a>
       {{- end }}
     </nav>
@@ -143,7 +99,7 @@
           <div class="sleeve" id="sleeve">
             <div class="jacket">
               <button type="button" class="front" id="front" aria-describedby="coverArt" aria-label="Flip record sleeve to see the track cues">
-                <img id="coverArt" src="{{ $track.cover.src }}" width="1254" height="1254" alt="{{ $track.cover.alt }}" fetchpriority="high" draggable="false">
+                <img id="coverArt" src="{{ $track.cover.src }}" width="1000" height="1000" alt="{{ $track.cover.alt }}" fetchpriority="high" draggable="false">
               </button>
               <div class="back" id="back" inert>
                 <p class="back-brand">{{ $track.imprint }}<span>{{ $track.sideLabel }}</span></p>
@@ -165,11 +121,11 @@
       <div class="copy">
         <p class="eyeline"><b>{{ $track.sideLabel }}</b><span>{{ $track.artist }}</span></p>
         <h1 id="title" aria-label="{{ $track.title }}">
-          {{- $lines := $track.titleLines -}}
+          {{- $lines := $track.titleLines | default (slice $track.title) -}}
           {{- $lastIdx := sub (len $lines) 1 -}}
           {{- range $i, $ln := $lines -}}
             {{- if lt $i $lastIdx -}}
-              {{ $ln }}<br>
+              {{ $ln }}{{ if lt $i (sub $lastIdx 1) }}{{ " " }}{{ end }}<br>
             {{- else -}}
               <span>{{ $ln }}<svg class="marker" viewBox="0 0 370 43" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M3 23C75 5 295-6 364 10l-17 3 19 2-17 6C266 10 111 13 19 33l2-4-14 1Z"/>
@@ -179,7 +135,7 @@
             {{- end -}}
           {{- end -}}
         </h1>
-        <p class="quote" id="caption">“{{ $track.featuredQuote }}”</p>
+        <p class="quote" id="caption">{{ with $track.featuredQuote }}“{{ . }}”{{ end }}</p>
         <audio id="song" preload="metadata" controls controlslist="nodownload" aria-label="Listen to {{ $track.title }}" src="{{ $track.audio.src }}"></audio>
         <div class="player">
           <button type="button" class="transport" data-play aria-label="Play {{ $track.title }}" title="Play or pause"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
@@ -211,11 +167,11 @@
 
     {{- with $track.linerNotes }}
     <section id="notes" aria-labelledby="linerTitle">
-      <div class="shell inner">
+      <div class="shell inner{{ if not .figureImage }} text-only{{ end }}">
         <div class="note-copy">
           <p class="eyeline"><b>{{ .kicker }}</b><span>{{ .location }}</span></p>
           <h2 id="linerTitle">
-            {{- $hLines := .headingLines -}}
+            {{- $hLines := .headingLines | default (slice "Liner notes") -}}
             {{- $hLast := sub (len $hLines) 1 -}}
             {{- range $i, $h := $hLines -}}
               {{- if lt $i $hLast -}}{{ $h }}<br>{{- else -}}{{ $h }}{{ if $track.linerNotes.headingPeriod }}<span>.</span>{{ end }}{{- end -}}
@@ -252,7 +208,7 @@
     </section>
     {{- end }}
 
-    {{- if and $track.sideB (ne $track.sideB.enabled false) }}
+    {{- if $hasSideB }}
     <section id="mic" aria-label="Take the mic"></section>
     {{- end }}
   </main>
@@ -267,6 +223,7 @@
         {{- end }}
       </div>
       <div class="links">
+        <a href="/music/">All records</a>
         {{- range $track.outboundLinks }}
         <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a>
         {{- end }}
@@ -295,21 +252,7 @@
     </div>
   </dialog>
 
-  <div class="site-chrome-footer" role="contentinfo">
-    <div class="site-chrome-footer__inner">
-      <div>
-        <p class="site-chrome-footer__brand">TIMOTHY WHEELS // CONTROL YOUR WORLD</p>
-        <p class="site-chrome-footer__meta">CONTRUIL™ is a trademark of Contruil LLC. © {{ now.Year }} Contruil LLC. All rights reserved.</p>
-      </div>
-      <div class="site-chrome-footer__links">
-        <a href="{{ "/" | relURL }}">Home</a>
-        <a href="{{ "/blog/" | relURL }}">Blog</a>
-        <a href="{{ "/comics/" | relURL }}">Comics</a>
-        <a href="{{ "/frameworks/" | relURL }}">Frameworks</a>
-        <a href="https://contruil.com/community-access" target="_blank" rel="noopener noreferrer">Contruil</a>
-      </div>
-    </div>
-  </div>
+  {{ partial "music/footer.html" . }}
 
   <script type="application/json" id="track-data">{{ $publicTrack | jsonify | safeJS }}</script>
 </body>

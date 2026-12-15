@@ -1,0 +1,18 @@
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="site-chrome" role="banner">
+    <div class="site-chrome__inner">
+      <a class="site-chrome__brand" href="{{ "/" | relURL }}">
+        <span>TIMOTHY WHEELS</span>
+        <span class="site-chrome__tag">Music</span>
+      </a>
+      <button type="button" id="siteMenu" aria-controls="siteLinks" aria-expanded="false">Menu <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 5h14M1 11h14"/></svg></button>
+      <nav id="siteLinks" aria-label="Site navigation">
+        <ul class="site-chrome__nav">
+          {{- range site.Menus.main }}
+          <li><a href="{{ .URL | relURL }}"{{ if eq .URL "/music/" }} aria-current="{{ if $.IsSection }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+  </div>
