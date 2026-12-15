@@ -1,0 +1,16 @@
+{{- $trackSlug := .Params.track | default (cond (ne .File nil) .File.ContentBaseName "") -}}
+{{- $track := "" -}}
+{{- if and $trackSlug site.Data.music site.Data.music.tracks -}}
+  {{- $track = index site.Data.music.tracks $trackSlug -}}
+{{- end -}}
+{{- if not $track -}}
+  {{- errorf "Music track data file missing: expected data/music/tracks/%s.json" $trackSlug -}}
+{{- end -}}
+
+{{- /* Build-time rights gate: no track goes live until its rights block is complete.
+       Repository data is public. Keep receipts and personal details outside this repository. */ -}}
+{{- $rights := $track.rights -}}
+{{- if not (and $rights $rights.lyricsAuthor $rights.musicProduction $rights.proofOnFile) -}}
+  {{- errorf "Music track %q cannot be published: incomplete rights block in data/music/tracks/%s.json (requires lyricsAuthor, musicProduction, and proofOnFile)." $trackSlug $trackSlug -}}
+{{- end -}}
+{{- return $track -}}

@@ -59,6 +59,9 @@ menu:
     - name: "Comics"
       url: "/comics/"
       weight: 6
+    - name: "Music"
+      url: "/music/"
+      weight: 7
     - name: "Frameworks"
       url: "/frameworks/"
       weight: 10

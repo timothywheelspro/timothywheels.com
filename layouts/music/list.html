@@ -1,0 +1,143 @@
+{{- $records := slice -}}
+{{- $seen := newScratch -}}
+{{- range sort .RegularPages "Params.releasenumber" "desc" -}}
+  {{- $track := partial "music/track.html" . -}}
+  {{- $id := printf "TW-%03d" (int .Params.releasenumber) -}}
+  {{- if or (le (int .Params.releasenumber) 0) ($seen.Get $id) -}}
+    {{- errorf "Set a unique, positive releaseNumber on %s" .File.Path -}}
+  {{- end -}}
+  {{- $seen.Set $id true -}}
+  {{- $duration := int $track.audio.durationSeconds -}}
+  {{- /* Keep the public list lean. Only the selected recording is loaded. */ -}}
+  {{- $records = $records | append (dict
+    "id" $id "url" .RelPermalink "title" $track.title "artist" $track.artist
+    "cover" $track.cover.src "alt" $track.cover.alt "src" $track.audio.src
+    "duration" $duration "length" (printf "%d:%02d" (div $duration 60) (mod $duration 60))
+    "wave" $track.audio.amplitudes "year" (.Date.Format "2006")
+    "date" (.Date.Format "Jan 2, 2006") "format" (.Params.format | default "Single")
+    "imprint" ($track.imprint | default $track.artist)
+  ) -}}
+{{- end -}}
+{{- $count := len $records -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c0f">
+  <title>{{ .Title }} · Music by {{ site.Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title }} · {{ site.Title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ index .Params.images 0 | absURL }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ index .Params.images 0 | absURL }}">
+  <link rel="icon" href="/music/assets/record.svg" type="image/svg+xml">
+  <link rel="preload" href="/music/assets/Anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/music/assets/crate.webp" as="image">
+  {{- with index $records 0 }}<link rel="preload" href="{{ .cover }}" as="image">{{ end }}
+  <link rel="stylesheet" href="/music/css/record.css">
+  <link rel="stylesheet" href="/music/css/collection.css">
+  <script defer src="/music/js/menu.js"></script>
+  <script defer src="/music/js/collection.js"></script>
+</head>
+<body class="collection">
+  {{ partial "music/header.html" . }}
+  {{ partial "music/icons.html" . }}
+  <svg viewBox="0 0 0 0" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    </defs>
+  </svg>
+  <main id="main-content">
+    {{- with index $records 0 }}
+    <section id="featured" class="showcase shell" aria-labelledby="collection-title">
+      <div class="heading">
+        <a class="collection-kicker" href="#releases"><svg aria-hidden="true"><use href="#badge"/></svg>Record collection<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h1 id="collection-title" aria-label="On the Record">On the <span class="last-word">Record<span>.</span></span></h1>
+        <div class="signature"><span>by Timothy Wheels</span></div>
+      </div>
+
+      <div class="display-case">
+        <a class="crate" draggable="false" data-open href="{{ .url }}" aria-label="Open {{ .title }}">
+          <img class="bin" src="/music/assets/crate.webp" width="1254" height="1254" alt="" fetchpriority="high" draggable="false">
+          <span class="paper-tab" aria-hidden="true">TW</span>
+          <span class="jacket-slot">
+            <span class="selected-sleeve"><img id="art" src="{{ .cover }}" width="1000" height="1000" alt="{{ .alt }}" draggable="false" fetchpriority="high"></span>
+          </span>
+          <span class="brand-stamp" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="40" cy="40" r="38"/><circle cx="40" cy="40" r="33"/><circle cx="40" cy="40" r="28"/><circle cx="40" cy="40" r="23"/><circle cx="40" cy="40" r="18" fill="currentColor"/>
+              <path d="M0 43h32M49 37h31" stroke-width="4" transform="rotate(-25 40 40)"/>
+            </svg>
+            <span id="stamp">{{ .imprint }}</span>
+          </span>
+          <span class="sticker" aria-hidden="true"><i></i><b data-number>{{ .id }}</b></span>
+        </a>
+        <div class="bin-caption">
+          {{ if gt $count 1 }}
+          <button class="bin-step" id="prev" aria-label="Previous release" type="button"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="counter">01 / {{ printf "%02d" $count }}</span>
+          <button class="bin-step" id="next" aria-label="Next release" type="button"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          {{ else }}
+          <a href="{{ .url }}" data-open class="lift" tabindex="-1" aria-hidden="true">Pull the sleeve
+            <svg viewBox="0 0 75 46" aria-hidden="true"><path d="M3 23C19 40 60 42 68 5M56 12 69 3l2 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          {{ end }}
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="selected-info">
+          <div>
+            <div class="catalog-code"><b data-number>{{ .id }}</b> <span id="format">{{ .format }}</span><i></i><span id="year">{{ .year }}</span></div>
+            <h2 id="track-name" aria-live="polite">{{ .title }}</h2>
+          </div>
+          <a class="record-link" href="{{ .url }}" data-open>Open record <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+        <audio id="stream" preload="metadata" controls controlslist="nodownload" src="{{ .src }}" aria-label="Listen to {{ .title }}"></audio>
+        <div id="transport-bar">
+          <button type="button" class="transport" id="listen-now" aria-label="Play {{ .title }}"><svg aria-hidden="true" class="icon"><use href="#play"/></svg></button>
+          <div class="scrubber">
+            <div class="wave" id="wave">
+              <svg preserveAspectRatio="none" aria-hidden="true"><path id="bars"/></svg>
+              <div class="played"><svg preserveAspectRatio="none" aria-hidden="true"><use href="#bars"/></svg></div>
+              <input id="seek" type="range" min="0" value="0" max="{{ .duration }}" step="0.1" aria-label="Song position">
+            </div>
+            <div class="time"><time id="elapsed">0:00</time><time id="length">{{ .length }}</time></div>
+          </div>
+        </div>
+        <p role="status" id="player-error" hidden>Playback couldn’t start. Try Play again or open the record.</p>
+      </div>
+    </section>
+    {{ end }}
+    <section id="releases" aria-labelledby="index-title">
+      <div class="shell">
+        <div class="catalog-head">
+          <h2 id="index-title">All releases <sup>{{ printf "%02d" $count }}</sup></h2>
+          {{ if gt $count 1 }}<button id="order" type="button">Newest first <svg aria-hidden="true" class="icon"><path d="M6 3v17l-4-4m16 5V4l4 4"/></svg></button>{{ end }}
+        </div>
+        <ol class="records">
+          {{ range $i, $rec := $records }}
+          <li data-record="{{ $i }}">
+            <span class="index-id">{{ .id }}</span>
+            <a href="{{ .url }}" class="row-title"><img width="84" height="84" src="{{ .cover }}" loading="lazy" alt="">
+              <span><strong>{{ .title }}</strong><small>{{ .artist }}</small></span>
+            </a>
+            <span class="row-format">{{ .format }}</span><span class="row-date">{{ .date }}</span><span class="row-length">{{ .length }}</span>
+            <button type="button" class="row-play" aria-label="Play {{ .title }}"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+            <a class="row-go" href="{{ .url }}" aria-label="Open {{ .title }}"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </li>
+          {{ end }}
+        </ol>
+      </div>
+    </section>
+  </main>
+  {{ partial "music/footer.html" . }}
+  <script type="application/json" id="collection-data">{{ $records | jsonify | safeJS }}</script>
+</body>
+</html>

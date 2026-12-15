@@ -12,7 +12,7 @@
   }
 
   const prompts = Array.isArray(sideB.prompts) ? sideB.prompts : [];
-  const example = Array.isArray(sideB.example) ? sideB.example : prompts.map(() => '');
+  const example = prompts.map((_, i) => String(sideB.example?.[i] ?? ''));
   if (!prompts.length) {
     mic.hidden = true;
     return;
@@ -86,7 +86,8 @@
   const personal = prompts.map(() => '');
   const sample = [...example];
   let useExample = false;
-  let preview = true;
+  let preview = example.some(s => s.trim());
+  $('example').hidden = !preview;
   let backup = null;
   let feedback;
   const active = () => useExample ? sample : personal;

@@ -274,16 +274,18 @@
   });
 
   reflect();
-  const menu = $('siteMenu');
-  if (menu) {
-    const expanded = () => menu.getAttribute('aria-expanded') === 'true';
-    menu.onclick = () => menu.setAttribute('aria-expanded', String(!expanded()));
-    menu.parentElement.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && expanded()) {
-        menu.setAttribute('aria-expanded', 'false');
-        menu.focus();
+  const fromCollection = /^#from-collection=([0-9]+(?:\.[0-9]+)?)(,play)?$/.exec(location.hash);
+  if (fromCollection) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    const resume = () => {
+      seek(Number(fromCollection[1]));
+      if (fromCollection[2] && document.referrer === location.origin + '/music/') {
+        // Some browsers require a fresh tap. Leave the playhead ready if autoplay is blocked.
+        song.play().catch(() => {});
       }
-    });
+    };
+    if (song.readyState >= 1) resume();
+    else song.addEventListener('loadedmetadata', resume, {once:true});
   }
   song.controls = false;
   document.body.classList.add('player-ready');
