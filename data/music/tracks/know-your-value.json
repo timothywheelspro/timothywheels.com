@@ -1,0 +1,149 @@
+{
+  "slug": "know-your-value",
+  "series": "On the Record",
+  "imprint": "Awareness In Action",
+  "sideLabel": "Side A",
+  "discSide": "A",
+  "artist": "Timothy Wheels",
+  "artistMonogram": "TW",
+  "title": "Know Your Value",
+  "titleLines": [
+    "Know your",
+    "value"
+  ],
+  "description": "Timothy Wheels went to Suffolk City Council with a question about data centers. Hear the song that came out of that room and prepare your own public comment.",
+  "featuredQuote": "My AI tools said show up, but I’m the one who stood up.",
+  "audio": {
+    "src": "/audio/music/know-your-value.mp3",
+    "durationSeconds": 122.4,
+    "lyricsEndSeconds": 106.5,
+    "amplitudes": [
+      20, 24, 21, 19, 14, 12, 14, 14, 8, 23, 26, 24, 20, 83, 64, 43, 33, 20, 8, 27,
+      93, 44, 42, 20, 18, 8, 55, 78, 43, 45, 31, 39, 33, 83, 50, 23, 24, 18, 11, 34,
+      90, 56, 69, 71, 31, 60, 58, 62, 34, 33, 72, 32, 41, 77, 63, 68, 58, 44, 13, 67,
+      73, 49, 48, 79, 60, 68, 63, 80, 58, 67, 71, 35, 70, 71, 52, 48, 68, 50, 18, 37,
+      92, 71, 79, 78, 39, 64, 59, 85, 51, 46, 85, 54, 73, 85, 78, 81, 61, 60, 33, 70,
+      80, 54, 40, 27, 28, 35, 63, 98, 71, 71, 78, 39, 73, 79, 85, 64, 65, 84, 52, 73,
+      31, 8, 30, 83, 98, 85, 57, 60, 12, 67, 99, 79, 59, 83, 73, 78, 50, 18, 18, 15,
+      18, 17, 15, 16, 11, 6, 3, 2
+    ]
+  },
+  "cover": {
+    "src": "/images/music/know-your-value-cover.webp",
+    "ogImage": "/images/music/know-your-value-og.jpg",
+    "alt": "Screen-print illustration of Timothy Wheels, bald and bearded with glasses, at a council microphone beside rows of reserved seats."
+  },
+  "lyricsFile": {
+    "src": "/downloads/music/know-your-value-lyrics.txt",
+    "filename": "Know Your Value - Lyrics.txt"
+  },
+  "chapters": [
+    { "cueIndex": 0, "name": "The doubt" },
+    { "cueIndex": 4, "name": "Out of place" },
+    { "cueIndex": 9, "name": "What’s at stake" },
+    { "cueIndex": 14, "name": "The turn" },
+    { "cueIndex": 18, "name": "Chorus" }
+  ],
+  "cues": [
+    [12.27, "Mind was racing, almost kept my seat"],
+    [16.41, "Vote already decided, so what's one more voice to the street?"],
+    [23.12, "Asked my sister, she said go up there"],
+    [25.43, "Dark hoodie, glasses low, standing tall, speaking slow"],
+    [32.76, "Not from Suffolk, felt out of place"],
+    [35.0, "Felt like nobody cared what I had to say"],
+    [37.76, "Notes in front of me, I freestyled instead"],
+    [39.86, "Came too far to stop now, I'd rather connect"],
+    [42.74, "With the room in front of me, while it's fresh in my head"],
+    [49.46, "Higher bills, constant hum"],
+    [51.94, "Not enough jobs for the people where it's built"],
+    [54.55, "This AI stuff is coming whether we like it or not"],
+    [57.69, "Make the rules before the concrete is poured"],
+    [60.15, "Cost runs downhill, that's where it's absorbed"],
+    [65.15, "My AI tools said show up, but I'm the one who stood up"],
+    [70.84, "Thought I wasted my time"],
+    [76.74, "Walking out the hallway, officer standing guard"],
+    [79.61, "Said \"good job,\" ⟨said he⟩ respected my mind"],
+    [88.04, "Know your value, put your voice into action"],
+    [90.73, "Turn conviction into traction, that's awareness in action"],
+    [93.95, "Cause and effect, that's the law of attraction"],
+    [96.38, "Empty reserved seats behind me, don't let your voice be postponed"],
+    [101.22, "Let your word lead to action"]
+  ],
+  "buy": {
+    "label": "Buy the download",
+    "pricingNote": "Pay what you want · $1 minimum",
+    "stripePaymentLink": "STRIPE_PAYMENT_LINK_URL_PLACEHOLDER"
+  },
+  "linerNotes": {
+    "kicker": "Liner notes",
+    "location": "Suffolk, Virginia",
+    "headingLines": [
+      "Cost runs",
+      "downhill"
+    ],
+    "headingPeriod": true,
+    "pullQuote": "“I don’t get to complain about the meter and pretend I’m not on it.”",
+    "paragraphs": [
+      "Timothy Wheels builds with AI at Contruil. In <em>Cost Runs Downhill</em>, he asks who pays for the new power lines when a data center comes to town.",
+      "At Suffolk City Council, he almost stayed in his seat. His sister told him to go up there. He took his notes to the mic and freestyled instead."
+    ],
+    "verseButtonLabel": "Hear the first verse",
+    "essayLink": {
+      "label": "Read the essay",
+      "url": "https://timothywheels.com/blog/cost-runs-downhill/"
+    },
+    "figureImage": "/images/music/know-your-value-cover.webp",
+    "figureAlt": "Official single cover artwork for Know Your Value by Timothy Wheels.",
+    "figureCaption": "Official single cover artwork for “Know Your Value” by Timothy Wheels."
+  },
+  "sideB": {
+    "enabled": true,
+    "sideTag": "SIDE B",
+    "topic": "Public comment",
+    "heading": "TAKE THE MIC.",
+    "intro": "Put your argument into three short notes. Then say it out loud.",
+    "paperTitle": "Speaking notes",
+    "downloadFilename": "public-comment.txt",
+    "privacyNote": "Timer only. No audio is recorded. Drafts stay in your browser and are never sent or stored.",
+    "prompts": [
+      ["What decision is on the table?", "I’m here to speak about…"],
+      ["Who carries the cost?", "For the people who live here, that means…"],
+      ["What’s one specific thing you want?", "I’m asking you to…"]
+    ],
+    "example": [
+      "When a company builds a data center, who pays for the new power lines it needs?",
+      "I think about the person at the kitchen table, electric bill in one hand and a grocery list in the other. Why should they have to cross something off that list to pay for somebody else’s business?",
+      "Before you vote, please put one condition in the agreement. The company pays for the electrical upgrades its data center requires."
+    ]
+  },
+  "credits": {
+    "sleeveLines": [
+      "Words by Timothy Wheels.",
+      "Music produced with AI tools."
+    ],
+    "footerSummary": "Words by Timothy Wheels. Music produced with AI tools.",
+    "artworkNote": "Original cover artwork created for Awareness In Action."
+  },
+  "outboundLinks": [
+    {
+      "label": "Cost Runs Downhill",
+      "url": "https://timothywheels.com/blog/cost-runs-downhill/"
+    },
+    {
+      "label": "AI vs. the Source",
+      "url": "https://timothywheels.com/blog/ai-vs-the-source-1-the-speed-gap/"
+    },
+    {
+      "label": "Contruil community access",
+      "url": "https://contruil.com/community-access"
+    }
+  ],
+  "rights": {
+    "status": "complete",
+    "lyricsAuthor": "Timothy Wheels",
+    "musicProduction": "Music generated on a paid Suno Pro plan purchased Nov 22, 2026; track finalized after the purchase.",
+    "proofOnFile": "Apple receipt Order ID MKBB5XBN8Z (purchased Nov 22, 2026).",
+    "finalizedAfterPurchase": true,
+    "thirdPartyPermissions": "None required. Original lyrics by Timothy Wheels; original cover artwork; no third-party footage or photos used."
+  }
+}
