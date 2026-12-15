@@ -5,8 +5,8 @@ Every track on `timothywheels.com/music/<slug>/` uses the shared `layouts/music/
 ## Required Rights Gate (Read First)
 
 - **No track goes live until its `rights` block is complete.** Every track data file in `data/music/tracks/<slug>.json` must include `rights.lyricsAuthor`, `rights.musicProduction`, and `rights.proofOnFile`. The Hugo build checks for these fields and stops if any are missing.
-- **The `rights` block is strictly for internal records.** Because track JSON files live under Hugo's `data/` directory (not `static/`), Hugo reads them at build time and never publishes the raw JSON or renders the `rights` block on any public page.
-- **Third-party work requires written permission first.** Featuring anyone else's work — vocals, samples, beats, photographs, video stills, artwork, or extended quotes — requires their written permission on file before the track can go live. Document the permission in `rights.thirdPartyPermissions`. Use no unapproved third-party footage or photos.
+- The source repository is public. Keep only a short non-sensitive summary here. Store receipts, permission letters, account information and order numbers locally. The page omits the rights summary from client data.
+- Document the basis for using third-party work in your local records. Keep private evidence out of this repository.
 - **Public AI credit convention:** Keep the public credit as `"Music produced with AI tools."` Do not name or link specific audio generation vendors on public pages.
 
 ## How to Add a Track
@@ -23,10 +23,10 @@ Every track on `timothywheels.com/music/<slug>/` uses the shared `layouts/music/
      - `audio` (`src`, `durationSeconds`, `lyricsEndSeconds`, `amplitudes` waveform array)
      - `cover` (`src`, `ogImage`, `alt`)
      - `chapters` and timed `cues` (`[seconds, "lyric line"]`)
-     - `linerNotes` (heading, pull quote, paragraphs, essay link, and cover artwork figure)
+     - `linerNotes` (heading, pull quote, paragraphs, essay link, and artwork figure with optional zero-based `figureCue` for a playable lyric poster)
      - `credits` and `outboundLinks`
      - `sideB` (set `"enabled": false` if a track does not include a Side B exercise; Side B stays 100% client-side with zero data collection or form submission)
-     - `buy.stripePaymentLink`: paste your Stripe Payment Link URL (pay what you want, $1 minimum). Until replaced with a real `https://` URL, the template renders a safe placeholder state rather than a broken link.
+     - The player streams for free. Leave checkout and audio download links off the page. Anyone who can play a public stream can still save the audio.
      - `rights`: complete `lyricsAuthor`, `musicProduction`, `proofOnFile`, and `thirdPartyPermissions` before publishing.
 
 3. **Create the content entry**
@@ -44,5 +44,5 @@ images:
 
 4. **Preview and verify**
    - Build locally with Hugo Extended `0.158.0` (`python3 tools/build-preflight.py --environment local && hugo --gc --minify -F`).
-   - Confirm the page renders at `/music/<slug>/`, works at 390px width with no horizontal scroll, supports keyboard-only controls, and exposes none of the private `rights` metadata in `public/`.
+   - Confirm the page renders at `/music/<slug>/`, works at 390px width with no horizontal scroll, supports keyboard-only controls, and exposes none of the `rights` metadata in `public/`.
    - Open a pull request for review before merging to `main`.

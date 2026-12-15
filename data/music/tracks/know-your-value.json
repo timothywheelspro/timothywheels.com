@@ -11,7 +11,7 @@
     "Know your",
     "value"
   ],
-  "description": "Timothy Wheels went to Suffolk City Council with a question about data centers. Hear the song that came out of that room and prepare your own public comment.",
+  "description": "Hear Timothy Wheels’s song about speaking up at Suffolk City Council, read the story behind it, and rehearse a public comment of your own.",
   "featuredQuote": "My AI tools said show up, but I’m the one who stood up.",
   "audio": {
     "src": "/audio/music/know-your-value.mp3",
@@ -32,10 +32,6 @@
     "src": "/images/music/know-your-value-cover.webp",
     "ogImage": "/images/music/know-your-value-og.jpg",
     "alt": "Screen-print illustration of Timothy Wheels, bald and bearded with glasses, at a council microphone beside rows of reserved seats."
-  },
-  "lyricsFile": {
-    "src": "/downloads/music/know-your-value-lyrics.txt",
-    "filename": "Know Your Value - Lyrics.txt"
   },
   "chapters": [
     { "cueIndex": 0, "name": "The doubt" },
@@ -69,11 +65,6 @@
     [96.38, "Empty reserved seats behind me, don't let your voice be postponed"],
     [101.22, "Let your word lead to action"]
   ],
-  "buy": {
-    "label": "Buy the download",
-    "pricingNote": "Pay what you want · $1 minimum",
-    "stripePaymentLink": "STRIPE_PAYMENT_LINK_URL_PLACEHOLDER"
-  },
   "linerNotes": {
     "kicker": "Liner notes",
     "location": "Suffolk, Virginia",
@@ -84,17 +75,19 @@
     "headingPeriod": true,
     "pullQuote": "“I don’t get to complain about the meter and pretend I’m not on it.”",
     "paragraphs": [
-      "Timothy Wheels builds with AI at Contruil. In <em>Cost Runs Downhill</em>, he asks who pays for the new power lines when a data center comes to town.",
-      "At Suffolk City Council, he almost stayed in his seat. His sister told him to go up there. He took his notes to the mic and freestyled instead."
+      "At Contruil, Wheels builds with AI. In his essay, he asks who pays for the power lines that feed data centers. Five days after it ran, he spoke at Suffolk City Council in support of a temporary pause on new data centers.",
+      "In the first verse of <em>Know Your Value</em>, Wheels recalls almost staying in his seat and how his sister urged him to speak. In verse two, he freestyles with his notes right in front of him."
     ],
     "verseButtonLabel": "Hear the first verse",
     "essayLink": {
       "label": "Read the essay",
       "url": "https://timothywheels.com/blog/cost-runs-downhill/"
     },
-    "figureImage": "/images/music/know-your-value-cover.webp",
-    "figureAlt": "Official single cover artwork for Know Your Value by Timothy Wheels.",
-    "figureCaption": "Official single cover artwork for “Know Your Value” by Timothy Wheels."
+    "figureImage": "/images/music/know-your-value-lyric-print.webp",
+    "figureAlt": "Make the rules before the concrete is poured. Power lines stretch over the rooftops of a neighborhood.",
+    "figureCaption": "Verse 3",
+    "attribution": "Timothy Wheels, Cost Runs Downhill · Oct 16, 2026",
+    "figureCue": 12
   },
   "sideB": {
     "enabled": true,
@@ -106,9 +99,18 @@
     "downloadFilename": "public-comment.txt",
     "privacyNote": "Timer only. No audio is recorded. Drafts stay in your browser and are never sent or stored.",
     "prompts": [
-      ["What decision is on the table?", "I’m here to speak about…"],
-      ["Who carries the cost?", "For the people who live here, that means…"],
-      ["What’s one specific thing you want?", "I’m asking you to…"]
+      [
+        "What decision is on the table?",
+        "I’m here to speak about…"
+      ],
+      [
+        "Who carries the cost?",
+        "For the people who live here, that means…"
+      ],
+      [
+        "What’s one specific thing you want?",
+        "I’m asking you to…"
+      ]
     ],
     "example": [
       "When a company builds a data center, who pays for the new power lines it needs?",
@@ -122,7 +124,7 @@
       "Music produced with AI tools."
     ],
     "footerSummary": "Words by Timothy Wheels. Music produced with AI tools.",
-    "artworkNote": "Original cover artwork created for Awareness In Action."
+    "artworkNote": "Cover and lyric poster illustrated with AI from text descriptions."
   },
   "outboundLinks": [
     {
@@ -139,11 +141,9 @@
     }
   ],
   "rights": {
-    "status": "complete",
     "lyricsAuthor": "Timothy Wheels",
-    "musicProduction": "Music generated on a paid Suno Pro plan purchased Nov 22, 2026; track finalized after the purchase.",
-    "proofOnFile": "Apple receipt Order ID MKBB5XBN8Z (purchased Nov 22, 2026).",
-    "finalizedAfterPurchase": true,
-    "thirdPartyPermissions": "None required. Original lyrics by Timothy Wheels; original cover artwork; no third-party footage or photos used."
+    "musicProduction": "Music produced with AI tools.",
+    "proofOnFile": "Subscription confirmation and recording dates retained locally.",
+    "thirdPartyPermissions": "Cover and lyric poster generated from text alone."
   }
 }

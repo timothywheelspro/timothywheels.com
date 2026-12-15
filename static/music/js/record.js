@@ -261,12 +261,11 @@
     });
   }
 
-  // Buy button placeholder feedback until owner adds Stripe Payment Link URL
-  const buyPlaceholder = document.querySelector('[data-stripe-placeholder]');
-  if (buyPlaceholder && $('buyStatus')) {
-    buyPlaceholder.addEventListener('click', () => {
-      $('buyStatus').textContent = 'Checkout link coming soon. Streaming on this page is free.';
-    });
+  const print = $('printCue');
+  if (print && cues[print.dataset.cue]) {
+    const playLine = () => cue(cues[print.dataset.cue][0]);
+    print.onclick = playLine;
+    if ($('hearLine')) $('hearLine').onclick = playLine;
   }
 
   document.addEventListener('keydown', e => {
@@ -275,4 +274,17 @@
   });
 
   reflect();
+  const menu = $('siteMenu');
+  if (menu) {
+    const expanded = () => menu.getAttribute('aria-expanded') === 'true';
+    menu.onclick = () => menu.setAttribute('aria-expanded', String(!expanded()));
+    menu.parentElement.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && expanded()) {
+        menu.setAttribute('aria-expanded', 'false');
+        menu.focus();
+      }
+    });
+  }
+  song.controls = false;
+  document.body.classList.add('player-ready');
 })();

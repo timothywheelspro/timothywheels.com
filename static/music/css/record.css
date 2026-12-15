@@ -99,9 +99,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .site-chrome-footer__links a{color:var(--chrome-text);transition:color .18s}
 .site-chrome-footer__links a:hover{color:var(--chrome-cyan)}
 
+#siteMenu{display:none}
+@media(max-width:950px){
+  .player-ready .site-chrome .site-chrome__inner{padding:.18rem 0;gap:0 .25rem}
+  .player-ready #siteMenu{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;font:400 .75rem var(--chrome-mono);letter-spacing:.06em;text-transform:uppercase}
+  #siteMenu svg{color:var(--chrome-cyan)}
+  .player-ready #siteMenu[aria-expanded=false] + nav{display:none}
+  #siteLinks{flex-basis:100%}
+  .site-chrome #siteLinks ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem 1rem;padding:.35rem 0 .65rem}
+  .site-chrome #siteLinks a{display:block;padding:.65rem 0;font-size:.78rem}
+}
 /* On the Record visual design (preserved) */
 .shell{width:min(calc(100% - var(--side) * 2),106rem);margin:0 auto}
-#top,#top nav,.mast,.nav-mic,.eyeline,.utilities,.utilities>a,.utilities button,.volume,.player,.time,.flip,.note-actions,.note-actions button,.track-footer .shell,.mini,.lyric-top,.lyric-foot,.lyric-foot a,.buy-bar,.buy-btn{display:flex;align-items:center}
+#top,#top nav,.mast,.nav-mic,.eyeline,.utilities,.utilities>a,.utilities button,.volume,.player,.time,.flip,.note-actions,.note-actions button,.track-footer .shell,.mini,.lyric-top,.lyric-foot,.lyric-foot a{display:flex;align-items:center}
 #top{justify-content:space-between;height:var(--nav);border-bottom:1.5px solid var(--ink)}
 .mast{gap:.65rem;font:400 clamp(1.45rem,1.92vw,2.25rem)/1 Anton,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .mast svg{width:1.7em;height:1.7em;transition:transform .7s var(--ease)}
@@ -115,7 +125,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .nav-mic:hover .icon{color:inherit}
 #listen{
   display:grid;grid-template-columns:56% 40%;justify-content:space-between;align-items:center;
-  position:relative;min-height:calc(100svh - var(--nav));padding:clamp(3rem,min(6.6vw,7.2vh),8rem) 0 clamp(3.4rem,min(6.6vw,7.8vh),8rem);
+  position:relative;min-height:calc(100svh - var(--nav) - 3.4rem);padding:clamp(3rem,min(6.6vw,7.2vh),8rem) 0 clamp(3.4rem,min(6.6vw,7.8vh),8rem);
 }
 .object{position:relative;--sleeve:min(33.1vw,56vh,39rem);width:calc(var(--sleeve)*1.49);justify-self:center;transform:translate(-1.7%, -3.2%)}
 .lp{width:100%;position:relative;height:var(--sleeve);isolation:isolate;display:flex;align-items:center;user-select:none}
@@ -195,27 +205,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #level::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--ink);height:12px;width:12px;border-radius:50%}
 #level::-moz-range-thumb{background:var(--ink);width:12px;height:12px;border:0;border-radius:50%}
 
-/* Buy the download CTA (pay what you want, $1 minimum) */
-.buy-bar{
-  margin-top:.85rem;padding-top:.95rem;border-top:1px dashed #1b1a1745;
-  gap:.75rem 1.15rem;flex-wrap:wrap;
-}
-.buy-btn{
-  gap:.55rem;background:var(--ink);color:var(--paper);
-  min-height:2.85rem;padding:0 1.2rem;border-radius:3px;
-  font-size:.95rem;font-weight:650;letter-spacing:-.01em;
-  transition:background-color .2s,color .2s;
-}
-.buy-btn .icon{color:var(--mint);width:1.1rem;height:1.1rem}
-.buy-btn:hover{background:var(--mint);color:var(--ink)}
-.buy-btn:hover .icon{color:inherit}
-.buy-note{
-  font:400 .78rem/1.35 Mono,monospace;letter-spacing:.03em;color:#2c2b27;
-}
-#buyStatus{
-  width:100%;font:400 .82rem/1.45 Mono,monospace;color:#0e524a;margin-top:.1rem;
-}
-#buyStatus:empty{display:none}
+/* Native playback stays available until the enhanced player is ready. */
+#song[controls]{display:block;width:100%;margin:1.5rem 0}
+body:not(.player-ready) :is(.player,.utilities,.flip,[data-lyrics],#verse,#hearLine,.nav-mic){display:none}
+noscript summary{cursor:pointer;font-weight:700}
+noscript details p{margin:.5rem 0}
 
 #failure{margin-top:1rem;color:#873607}
 #failure a{text-decoration:underline}
@@ -232,10 +226,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .note-actions a,.links a,.track-footer p a{text-decoration:underline;text-underline-offset:.28em}
 .note-actions a:hover,.track-footer a:hover{color:var(--mint)}
 #notes .note-copy p:nth-of-type(2){font-family:Hand,cursive;font-size:clamp(1.7rem,2.6vw,2.65rem);font-weight:570;line-height:1.07;color:var(--mint);margin-top:.7em;transform:rotate(-1deg)}
+.note-copy cite{display:block;font:400 .78rem/1.5 Mono,monospace;margin-top:1rem;color:#ddd9cd;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){
+  .print{transition:transform .35s var(--ease)}
+  .print:hover,.print:focus-visible{transform:rotate(1deg) translateY(-.35rem)}
+}
+#hearLine{display:flex;gap:.65em;align-items:center;justify-content:center;width:100%;min-height:2.75rem;font-size:1rem;font-weight:650;color:var(--paper)}
+#hearLine .icon,#hearLine:hover{color:var(--mint)}
+#hearLine .icon{width:.95rem}
+#hearLine span{font:400 .75rem/1.3 Mono,monospace;color:#d4d1c7}
 #notes figure{width:90%;max-width:27rem;justify-self:center}
-.photo{position:relative;background:var(--paper);padding:.8rem;transform:rotate(4deg);box-shadow:0 1.7rem 3rem #000a}
-.photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
-.photo:after{content:"";position:absolute;left:28%;width:41%;height:9%;top:-5%;transform:rotate(-10deg);background:#d8c795c9;clip-path:polygon(1% 0,99% 0,100% 15%,99% 28%,100% 46%,99% 59%,100% 78%,99% 89%,100% 100%,0 100%,1% 83%,0 58%,2% 47%,0 28%,1% 17%)}
+.print{display:block;width:100%;position:relative;background:var(--paper);padding:.8rem;transform:rotate(4deg);box-shadow:0 1.7rem 3rem #000a}
+.print img{display:block;width:100%;height:auto}
+.print:after{content:"";position:absolute;left:28%;width:41%;height:6.5%;top:-5.5%;transform:rotate(-6deg);background:#d8c795c9;clip-path:polygon(1% 0,99% 0,100% 15%,99% 28%,100% 46%,99% 59%,100% 78%,99% 89%,100% 100%,0 100%,1% 83%,0 58%,2% 47%,0 28%,1% 17%)}
 #notes figcaption{position:relative;font-size:.84375rem;color:#c8c5b9;margin-top:2.6rem;line-height:1.55}
 .track-footer .shell{padding:4rem 0 4.5rem;justify-content:space-between;gap:2rem}
 .track-footer h2{font:400 2rem/1.15 Anton,sans-serif;text-transform:uppercase;margin-bottom:1rem}
@@ -338,12 +341,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .back-brand,.back-credit{font-size:clamp(.57rem,3.6cqw,.72rem)}
   #cuts button{font-size:clamp(.75rem,5.5cqw,.92rem);height:10.4cqw}
   #cuts time{font-size:.7rem}
-  .buy-bar{gap:.55rem .85rem}
-  .buy-btn{font-size:.88rem;padding:0 1rem;min-height:2.7rem}
-  .buy-note{font-size:.73rem}
   .note-actions button{padding-inline:.83rem;font-size:.88rem}
   .note-actions a{font-size:.94rem}
-  .photo{transform:rotate(2deg)}
+  .print{transform:rotate(2deg)}
+}
+@media(max-width:500px) and (max-height:720px){
+  #listen{padding-top:1.6rem;gap:3.1rem}
+  .object{--sleeve:min(56vw,30svh)}
+  .player{margin-top:1rem}
+  #title{margin-bottom:.42em}
 }
 @media(max-width:370px){
   #top nav{gap:.7rem}
@@ -356,6 +362,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .eyeline{font-size:.76rem}
   .player{margin-top:1.1rem}
   .note-actions{gap:.9rem}
+}
+@media(max-width:500px) and (max-height:620px){
+  :root{--nav:3.55rem}
+  .object{--sleeve:min(54vw,28svh)}
+  .quote{font-size:1rem}
+  .player{margin-top:.8rem}
+  .transport{width:3.1rem}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

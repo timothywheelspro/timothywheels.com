@@ -8,7 +8,7 @@
 {{- end -}}
 
 {{- /* Build-time rights gate: no track goes live until its rights block is complete.
-       The rights block is strictly internal and is NEVER rendered on the public page. */ -}}
+       Repository data is public. Keep receipts and personal details outside this repository. */ -}}
 {{- $rights := $track.rights -}}
 {{- if not (and $rights $rights.lyricsAuthor $rights.musicProduction $rights.proofOnFile) -}}
   {{- errorf "Music track %q cannot be published: incomplete rights block in data/music/tracks/%s.json (requires lyricsAuthor, musicProduction, and proofOnFile)." $trackSlug $trackSlug -}}
@@ -29,11 +29,7 @@
 {{- $durSec := mod $durTotal 60 -}}
 {{- $durFormatted := printf "%d:%02d" $durMin $durSec -}}
 
-{{- /* Determine whether Stripe Payment Link is live or still a placeholder */ -}}
-{{- $buyLink := $track.buy.stripePaymentLink | default "STRIPE_PAYMENT_LINK_URL_PLACEHOLDER" -}}
-{{- $hasLiveBuyLink := and (hasPrefix $buyLink "https://") (not (strings.Contains $buyLink "PLACEHOLDER")) (not (strings.Contains $buyLink "REPLACE")) -}}
-
-{{- /* Explicit public allowlist passed to client-side scripts (excludes private `rights` block) */ -}}
+{{- /* Explicit public allowlist passed to client-side scripts (excludes rights metadata) */ -}}
 {{- $publicTrack := dict
   "slug" $track.slug
   "title" $track.title
@@ -65,10 +61,12 @@
   <meta property="og:url" content="{{ .Permalink }}">
   {{- if $ogImg }}
   <meta property="og:image" content="{{ $ogImg }}">
+  <meta property="og:image:alt" content="{{ $track.cover.alt }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ $pageTitle }}">
   <meta name="twitter:description" content="{{ $pageDesc }}">
   <meta name="twitter:image" content="{{ $ogImg }}">
+  <meta name="twitter:image:alt" content="{{ $track.cover.alt }}">
   {{- end }}
   <link rel="icon" href="/music/assets/record.svg" type="image/svg+xml">
   <link rel="preload" href="/music/assets/Anton.woff2" as="font" type="font/woff2" crossorigin>
@@ -89,7 +87,8 @@
         <span>TIMOTHY WHEELS</span>
         <span class="site-chrome__tag">Music</span>
       </a>
-      <nav aria-label="Site navigation">
+      <button type="button" id="siteMenu" aria-controls="siteLinks" aria-expanded="false">Menu <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 5h14M1 11h14"/></svg></button>
+      <nav id="siteLinks" aria-label="Site navigation">
         <ul class="site-chrome__nav">
           {{- range site.Menus.main }}
           <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
@@ -108,7 +107,6 @@
       <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
       <symbol id="lyricIcon" viewBox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h9"/></symbol>
       <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-      <symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
       <symbol id="turn" viewBox="0 0 24 24"><path d="M3.5 9a9 9 0 0 1 15-3l1.8 2M20.3 3v5h-5M20.5 15a9 9 0 0 1-15 3l-1.8-2m0 5v-5h5"/></symbol>
       <symbol id="voice" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></symbol>
       <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
@@ -144,8 +142,8 @@
           </button>
           <div class="sleeve" id="sleeve">
             <div class="jacket">
-              <button type="button" class="front" id="front" aria-label="Flip record sleeve to see the track cues">
-                <img src="{{ $track.cover.src }}" alt="{{ $track.cover.alt }}" fetchpriority="high" draggable="false">
+              <button type="button" class="front" id="front" aria-describedby="coverArt" aria-label="Flip record sleeve to see the track cues">
+                <img id="coverArt" src="{{ $track.cover.src }}" width="1254" height="1254" alt="{{ $track.cover.alt }}" fetchpriority="high" draggable="false">
               </button>
               <div class="back" id="back" inert>
                 <p class="back-brand">{{ $track.imprint }}<span>{{ $track.sideLabel }}</span></p>
@@ -166,7 +164,7 @@
 
       <div class="copy">
         <p class="eyeline"><b>{{ $track.sideLabel }}</b><span>{{ $track.artist }}</span></p>
-        <h1 id="title">
+        <h1 id="title" aria-label="{{ $track.title }}">
           {{- $lines := $track.titleLines -}}
           {{- $lastIdx := sub (len $lines) 1 -}}
           {{- range $i, $ln := $lines -}}
@@ -182,7 +180,7 @@
           {{- end -}}
         </h1>
         <p class="quote" id="caption">“{{ $track.featuredQuote }}”</p>
-        <audio id="song" preload="metadata" controlsList="nodownload" src="{{ $track.audio.src }}"></audio>
+        <audio id="song" preload="metadata" controls controlslist="nodownload" aria-label="Listen to {{ $track.title }}" src="{{ $track.audio.src }}"></audio>
         <div class="player">
           <button type="button" class="transport" data-play aria-label="Play {{ $track.title }}" title="Play or pause"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
           <div class="scrubber">
@@ -202,25 +200,11 @@
           </div>
         </div>
 
-        {{- /* STRIPE PAYMENT LINK PLACEHOLDER:
-               To activate paid downloads, set buy.stripePaymentLink in data/music/tracks/<slug>.json
-               to your Stripe Payment Link URL (pay what you want, $1 minimum). */ -}}
-        <div class="buy-bar">
-          {{- if $hasLiveBuyLink }}
-          <a class="buy-btn" href="{{ $buyLink }}" target="_blank" rel="noopener noreferrer" aria-describedby="buyNote">
-            <svg class="icon" aria-hidden="true"><use href="#bag"/></svg>
-            <span>{{ $track.buy.label | default "Buy the download" }}</span>
-          </a>
-          {{- else }}
-          <button type="button" class="buy-btn" data-stripe-placeholder="{{ $buyLink }}" aria-describedby="buyNote">
-            <svg class="icon" aria-hidden="true"><use href="#bag"/></svg>
-            <span>{{ $track.buy.label | default "Buy the download" }}</span>
-          </button>
-          {{- end }}
-          <span class="buy-note" id="buyNote">{{ $track.buy.pricingNote | default "Pay what you want · $1 minimum" }}</span>
-          <p id="buyStatus" role="status"></p>
-        </div>
-
+        <noscript>
+          <details><summary>Lyrics</summary>
+            {{- range $track.cues }}<p>{{ index . 1 }}</p>{{ end }}
+          </details>
+        </noscript>
         <p id="failure" role="status" hidden>Couldn’t play the track here. Try reloading the page or check your browser’s audio settings.</p>
       </div>
     </section>
@@ -238,6 +222,7 @@
             {{- end -}}
           </h2>
           <p>{{ .pullQuote }}</p>
+          {{- with .attribution }}<cite>{{ . }}</cite>{{ end }}
           {{- range .paragraphs }}
           <p>{{ . | safeHTML }}</p>
           {{- end }}
@@ -248,10 +233,21 @@
             {{- end }}
           </div>
         </div>
+        {{- if .figureImage }}
         <figure>
-          <div class="photo"><img loading="lazy" src="{{ .figureImage }}" alt="{{ .figureAlt }}"></div>
-          <figcaption>{{ .figureCaption }}</figcaption>
+          {{- if isset . "figureCue" }}
+            {{- $cue := index $track.cues (int .figureCue) }}
+            {{- $at := int (index $cue 0) }}
+            <button class="print" type="button" id="printCue" data-cue="{{ .figureCue }}" aria-label="Play from the lyric, {{ index $cue 1 }}">
+              <img loading="lazy" src="{{ .figureImage }}" width="1122" height="1402" alt="{{ .figureAlt }}">
+            </button>
+            <figcaption><button type="button" id="hearLine"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Hear this line <span>{{ .figureCaption }} · {{ printf "%d:%02d" (div $at 60) (mod $at 60) }}</span></button></figcaption>
+          {{- else }}
+            <div class="print"><img loading="lazy" src="{{ .figureImage }}" alt="{{ .figureAlt }}"></div>
+            <figcaption>{{ .figureCaption }}</figcaption>
+          {{- end }}
         </figure>
+        {{- end }}
       </div>
     </section>
     {{- end }}
