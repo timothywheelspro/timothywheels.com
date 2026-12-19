@@ -2,7 +2,7 @@
 title: "Season 1, Issue 3: The Missing Detail"
 description: "He took out his phone to check the time. Five words were waiting, and he had a defense ready before he finished reading them. Virgil asks whose side he's really checking on."
 date: 2026-12-19
-draft: true
+draft: false
 sound:
   fade: 1.5
   tracks:
