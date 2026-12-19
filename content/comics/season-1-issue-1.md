@@ -25,4 +25,4 @@ cover:
 
 <img class="comic-slide" src="/images/comics/s1i1/AIA_S1I1_08_Next_Issue.png" alt="A teaser card showing a lone figure under a single light in a dark purple room. Next: When the room goes quiet. Season 1, Issue 2: The Isolation Trap." loading="lazy">
 
-Get the next issue in your inbox: [https://timothywheels.substack.com](https://timothywheels.substack.com)
+Get the next issue in your inbox: [Subscribe on Substack](https://timothywheels.substack.com/subscribe)
