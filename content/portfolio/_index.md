@@ -31,16 +31,17 @@ A systems-thinking framework for personal sovereignty and economic independence.
 ### Cert Drill
 *Live — October 2026 — [certdrill.timothywheels.com](https://certdrill.timothywheels.com)*
 
-An offline-first study app for IT certification exams, built while preparing for CompTIA Security+. One codebase installs as an app on iPhone, Android, Windows and Mac and works without a connection after the first visit.
+An offline-first study app for IT certification exams, built while preparing for CompTIA Security+ and now covering Network+ too. One codebase installs as an app on iPhone, Android, Windows and Mac and works without a connection after the first visit.
 
-- 390 original flashcards across six weekly decks covering the full Security+ exam, each mapped to its SY0-701 and SY0-801 objective numbers
+- Two certifications, picked on the first screen: Security+ (401 original cards across seven decks, mapped to SY0-701 and SY0-801 objectives) and Network+ (70 cards, mapped to N10-009 objectives)
 - Flashcard, quiz and misses-review modes, with tags for content that appears on only one exam version
+- A six-step iPhone setup guide and a 47-second narrated install walkthrough
 - Privacy by design: no accounts and no server-side data. Progress stays on the device and moves between devices with a portable progress code
 - Built as a reusable template: new certifications are added as data files without changing the app
 
 **Stack:** JavaScript, service worker caching, web app manifest, Cloudflare Pages, GitHub
 
-**[Open Cert Drill →](https://certdrill.timothywheels.com)**
+**[Open Cert Drill →](https://certdrill.timothywheels.com)** · **[Read the build log and setup guide →](/case-studies/cert-drill/)**
 
 *Independent study aid. Not affiliated with or endorsed by CompTIA.*
 

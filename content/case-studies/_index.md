@@ -18,6 +18,9 @@ Real-World Applications of the Control Your World (CYW) Framework
 - **[Case Study 003: CYW Integrated Technical Infrastructure](/case-studies/cyw-technical-infrastructure/)**  
   Designed and deployed a governed technical platform for verifiable systems leadership.
 
+- **[Case Study 004: Cert Drill](/case-studies/cert-drill/)**  
+  Rebuilt the handoff for an offline study app: a pick-your-certification start, an install walkthrough and a step-by-step setup guide.
+
 ---
 
 ## What These Case Studies Demonstrate (Direct Answer)
