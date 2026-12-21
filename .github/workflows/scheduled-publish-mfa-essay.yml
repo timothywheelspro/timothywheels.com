@@ -1,0 +1,63 @@
+name: Scheduled publish - MFA essay (PR #69)
+
+# Publishes one approved pull request at a set time, with nobody at the keyboard.
+# Fly turned this on by merging it; that merge is the approval to publish.
+# To stop it before the date: close PR #69, or delete this file.
+# It only merges PR #69 if the PR is still open and its changed files are
+# exactly the approved versions listed below. Otherwise it comments on the PR and stops.
+# Time: Wed Dec 30, 2026, 12:00 PM Eastern (cron is UTC; GitHub can start scheduled runs a few minutes late).
+
+on:
+  schedule:
+    - cron: "0 17 30 12 *"
+  workflow_dispatch: # run by hand to publish early
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: scheduled-publish-mfa-essay
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: "69"
+      TARGET_DATE: "2026-12-30"
+      # Approved content: each changed file and its git blob hash when Fly approved it.
+      APPROVED_FILES: "content/blog/stop-asking-people-to-spot-the-fake-page.md:44177c19145101bd8e6d68ec78158eb5294a15af layouts/partials/extend_head.html:8a3796e4532e33eaa7586bcc22066691d6889fc9 static/images/blog/stop-asking-people-to-spot-the-fake-page-cover.png:43c3c344027db81c4774741bc44f1b558d1d8364 static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-1.webp:b9e06dd5fb68eb737f87c4460217961ac18cd342 static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-2.webp:b7debd2f3763a4fae577d3401cb6db475b6a8d8a static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-3.webp:438af901ba0874c2b195ac1d46c06826b49d8e53"
+    steps:
+      - name: Merge the approved pull request
+        id: merge
+        run: |
+          set -euo pipefail
+          today="$(date -u +%Y-%m-%d)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$today" != "$TARGET_DATE" ]; then
+            echo "Not the publish date ($today, waiting for $TARGET_DATE). Nothing to do."
+            exit 0
+          fi
+          state="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state --jq .state)"
+          if [ "$state" != "OPEN" ]; then
+            echo "PR #$PR is $state. Nothing to publish."
+            exit 0
+          fi
+          expected="$(printf '%s' "$APPROVED_FILES" | tr ' ' '\n' | sort)"
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | .filename + ":" + .sha' | sort)"
+          if [ "$actual" != "$expected" ]; then
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish stopped: this PR's files changed after they were approved. Nothing was published. Merge by hand if the change is intended."
+            exit 1
+          fi
+          head="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
+          if [ "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = "true" ]; then
+            gh pr ready "$PR" --repo "$GITHUB_REPOSITORY"
+          fi
+          if gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$head"; then
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish couldn't merge this PR at $(date -u +%H:%M) UTC (for example, main changed and the branch needs updating, or a required check is missing). Nothing was published. Merge it by hand when ready."
+            exit 1
+          fi
