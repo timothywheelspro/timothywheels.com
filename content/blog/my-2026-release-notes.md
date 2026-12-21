@@ -1,0 +1,83 @@
+---
+title: "My 2026 Release Notes"
+author: "Timothy Wheels | Awareness In Action"
+slug: "my-2026-release-notes"
+description: "Good software ships with release notes: what shipped, what got fixed, what's still broken. December feeds run trailers instead. Here are my notes for 2026."
+summary: "December feeds run trailers. Release notes are what let people trust the work: what shipped, what got fixed, what got hardened, and what's still open."
+date: 2026-12-21
+draft: false
+layout: essay
+ghost: "SHIPPED"
+series: ["Awareness In Action"]
+cover:
+  image: "/images/blog/my-2026-release-notes-cover.png"
+  alt: "Dark cover with a faint grid and a ghosted word, SHIPPED. Top left: CONTROL YOUR WORLD. Top right: CONTRUIL™. Large text: “2026 Release Notes. What shipped. What got fixed. What's still open.” On the right, a cyan line links four markers: SHIPPED, book, app, comics, essays; FIXED, corrections from people who tested it; HARDENED, an 11-day continuity plan; KNOWN ISSUES, written down, not hidden. Footer: Timothy Wheels · Awareness In Action, and This is how you Control Your World."
+  relative: false
+---
+
+**Good software ships with release notes: what's new, what got fixed, what's still broken. December feeds run trailers instead. Here are my notes for 2026.**
+
+This fall I drafted the first changelog for Cert Drill, the free Security+ study app I built. A changelog is a strange little document. It's one of the few places in tech where you're expected to put what's still broken right next to what's new.
+
+Then December came, and the feed filled up with the opposite.
+
+Year-in-review videos. Big numbers set to music. Every launch, none of the slips. Those aren't release notes. They're trailers. A trailer has one job: sell the next thing. It cuts every scene where the work stalled, every bug somebody else had to point out, every plan that quietly moved to next year.
+
+Nobody's lying, exactly. The feed just rewards whoever cuts the best trailer, so that's what most of us post. Scroll long enough and your own year, the real one with the bug list still attached, starts to feel like it doesn't count.
+
+A trailer is built to sell. Release notes are built so somebody can trust the thing they're about to use.
+
+So I wrote release notes for my year instead. Four sections, same as I'd write for software.
+
+**Shipped**
+
+*Get Rich or Get Free* came out April 4. Cert Drill, a free, offline Security+ flashcard and quiz app, went live October 11. Awareness In Action Comics put out Season 1, Issues 1 through 3. I published more than a dozen Awareness In Action essays. And on December 21, I posted a public Kaggle notebook on my quantum circuit compilation work, open for anyone to run or fork.
+
+Shipped means someone can use it without me in the room.
+
+**Fixed**
+
+Classmates and peers tested Cert Drill and told me what was off. A confusing FAQ answer. A gap in the help and troubleshooting section. Those fixes are in the app now, and the app is better than the version I launched.
+
+The Kaggle notebook went public for the same reason. Anyone can check it, rerun it and tell me where it breaks.
+
+A fix you can see beats a feature you have to take on faith.
+
+**Hardened**
+
+This is the section nobody puts in a trailer. This fall I wrote a one-page plan for what keeps Contruil running if I'm out for 11 days: what has to keep going, what can pause with a polite auto-reply, and who can step in.
+
+It doesn't look like progress. Nothing new appears on the screen.
+
+It's the reason there's a next release at all.
+
+**Known issues**
+
+The comic was planned to come out weekly through December. Three issues are out. That's the honest line, and it goes in the notes.
+
+That's not a confession. That's next year's roadmap, written down where I can see it.
+
+**The exercise: write your own release notes**
+
+Take ten minutes before the year closes. One line per section. Boring on purpose.
+
+- **Shipped:** one thing you finished that someone else can use. Finished, not started.
+- **Fixed:** one correction somebody gave you that made it better. Write their name next to it.
+- **Hardened:** one thing that would keep running if you disappeared for a week. If the honest answer is nothing, that's your first line for January.
+- **Known issue:** one thing that didn't ship. No apology. Just the line.
+
+You're not writing a trailer for anyone. You're writing the record you'll build the next version from.
+
+**The reframe**
+
+Control was never the trailer. The trailer belongs to the feed and whoever edits fastest that week. Control is the release notes: what you shipped, what you fixed, what you made sturdy, and what you're honest enough to list as still open.
+
+Ship small. Fix in the open. Write it down.
+
+This is how you Control Your World.
+
+**References & context**
+
+Everything listed in these notes is public: [*Get Rich or Get Free*](https://getrichorgetfree.com) · [Cert Drill](https://certdrill.timothywheels.com) · [Awareness In Action Comics](https://timothywheels.com/comics/) · [Awareness In Action essays](https://timothywheels.substack.com) · [Kaggle notebook](https://www.kaggle.com/code/timothywheels/sign-correction-with-three-products-a-search). The release-notes format (what's new, what's fixed, known issues) is a standard software practice, used here as a way to review a year.
+
+*Timothy Wheels is a U.S. Air Force veteran, founder of Contruil LLC, and author of* Get Rich or Get Free. *He builds Control Your World — a human-led architecture for routing your own attention, energy, and decisions instead of leasing them out.*
