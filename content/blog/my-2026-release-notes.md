@@ -4,7 +4,7 @@ author: "Timothy Wheels | Awareness In Action"
 slug: "my-2026-release-notes"
 description: "Good software ships with release notes: what shipped, what got fixed, what's still broken. December feeds run trailers instead. Here are my notes for 2026."
 summary: "December feeds run trailers. Release notes are what let people trust the work: what shipped, what got fixed, what got hardened, and what's still open."
-date: 2026-12-21
+date: 2026-12-27
 draft: false
 layout: essay
 ghost: "SHIPPED"
