@@ -28,6 +28,10 @@ This term, I wrote an analytical report for a technical writing course. The scen
 
 My next assignment was to communicate that recommendation through three different visuals.
 
+Once the report turned into pictures, I could see the purpose each picture served and which audience it was for.
+
+That sent me back through files and documents that had been sitting on my hard drive. I kept and repurposed what was still relevant, timely and aligned with the goals I've set and the ones I've already reached. The rest had gone stale.
+
 One recommendation. Three audiences.
 
 The budget approver needs to understand the cost. The technical team needs to understand implementation and recovery. The employee needs to understand how the change affects their ability to work.
@@ -107,6 +111,8 @@ Using an illustrative estimate of $29 per security key, with two keys per employ
 The $2,320 is the cumulative hardware cost for all 40 employees, including the pilot. It isn't an additional expense on top of the initial $464.
 
 These estimates exclude taxes, shipping, implementation labor, training, licensing where applicable and ongoing administrative support. Actual costs depend on organizational requirements, hardware selection and current pricing.
+
+I bought two YubiKey 5C NFC keys myself, a pricier model than the one this estimate uses.
 
 The pilot limits the initial financial commitment while giving leadership an opportunity to evaluate whether the remaining investment is justified.
 
