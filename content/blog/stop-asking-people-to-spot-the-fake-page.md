@@ -4,7 +4,7 @@ author: "Timothy I. Wheels"
 slug: "stop-asking-people-to-spot-the-fake-page"
 description: "Explore a proposed $464 phishing-resistant MFA pilot, three success criteria and a $2,320 hardware estimate for a 40-person office."
 date: 2026-12-30
-draft: true
+draft: false
 layout: essay
 ghost: "PILOT"
 cover:
