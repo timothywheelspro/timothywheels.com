@@ -1,0 +1,63 @@
+name: Scheduled publish - 2026 recap (PR #67)
+
+# Publishes one approved pull request at a set time, with nobody at the keyboard.
+# Fly turned this on by merging it; that merge is the approval to publish.
+# To stop it before the date: close PR #67, or delete this file.
+# It only merges PR #67 if the PR is still open and its changed files are
+# exactly the approved versions listed below. Otherwise it comments on the PR and stops.
+# Time: Sun Dec 27, 2026, 10:00 AM Eastern (cron is UTC; GitHub can start scheduled runs a few minutes late).
+
+on:
+  schedule:
+    - cron: "0 15 27 12 *"
+  workflow_dispatch: # run by hand to publish early
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: scheduled-publish-recap-2026
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: "67"
+      TARGET_DATE: "2026-12-27"
+      # Approved content: each changed file and its git blob hash when Fly approved it.
+      APPROVED_FILES: "content/blog/my-2026-release-notes.md:ac76291d542a97bea2af51821cfbe4c6b379715d static/images/blog/my-2026-release-notes-cover.png:a492730d56a04648d51ee85a45572b2ecb22af37"
+    steps:
+      - name: Merge the approved pull request
+        id: merge
+        run: |
+          set -euo pipefail
+          today="$(date -u +%Y-%m-%d)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$today" != "$TARGET_DATE" ]; then
+            echo "Not the publish date ($today, waiting for $TARGET_DATE). Nothing to do."
+            exit 0
+          fi
+          state="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state --jq .state)"
+          if [ "$state" != "OPEN" ]; then
+            echo "PR #$PR is $state. Nothing to publish."
+            exit 0
+          fi
+          expected="$(printf '%s' "$APPROVED_FILES" | tr ' ' '\n' | sort)"
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | .filename + ":" + .sha' | sort)"
+          if [ "$actual" != "$expected" ]; then
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish stopped: this PR's files changed after they were approved. Nothing was published. Merge by hand if the change is intended."
+            exit 1
+          fi
+          head="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
+          if [ "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = "true" ]; then
+            gh pr ready "$PR" --repo "$GITHUB_REPOSITORY"
+          fi
+          if gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$head"; then
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish couldn't merge this PR at $(date -u +%H:%M) UTC (for example, main changed and the branch needs updating, or a required check is missing). Nothing was published. Merge it by hand when ready."
+            exit 1
+          fi
