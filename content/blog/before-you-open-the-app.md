@@ -5,7 +5,7 @@ slug: "before-you-open-the-app"
 description: "Before you let an app finish your thought, finish it yourself. Two studies, one text message, and the practice we give up."
 summary: "Two studies found that AI built to agree with us can feel better and leave us worse at the part that counts later. What a quiet minute before the app gives back."
 date: 2027-01-14
-draft: true
+draft: false
 layout: essay
 ghost: "QUIET"
 series: ["Awareness In Action"]
