@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write # lets the catch-up step start pr-check.yml (gh workflow run)
 
 concurrency:
   group: scheduled-publish-before-you-open-the-app
