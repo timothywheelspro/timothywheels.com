@@ -75,7 +75,7 @@ Now I can pick up the same phone and make a different call.
 
 Then I need to get quiet again. This time so I can hear the answer.
 
-{{< essay-video src="/images/blog/before-you-open-the-app-clip.mp4" poster="/images/blog/before-you-open-the-app-clip-poster.webp" loop="false" maxwidth="360px" caption="Sound on: I read the text-message part aloud." label="Video, 55 seconds, with Timothy Wheels reading aloud. The screen shows the title Before You Open the App and the words I was counting on you, above a cyan waveform that moves with his voice. It ends on a card: Full essay on my blog. Link in bio." >}}
+{{< essay-video src="/images/blog/before-you-open-the-app-clip.mp4" poster="/images/blog/before-you-open-the-app-clip-poster.webp" loop="false" maxwidth="360px" caption="Sound on: I read the text-message part aloud." label="Video, 44 seconds, with Timothy Wheels reading aloud. The screen shows the title Before You Open the App and the words I was counting on you, above a cyan waveform that moves with his voice. It ends on a card: Full essay on my blog. Link in bio." >}}
 
 **Think big, then build**
 
