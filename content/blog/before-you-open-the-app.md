@@ -35,11 +35,15 @@ I told them I’d be there.
 
 If I spend the next ten minutes thinking about how to defend myself, I can miss the fact that somebody waited on me.
 
+{{< figure src="/images/blog/before-you-open-the-app-scene.webp" width="540" alt=`Four dark cards in a grid. One: Five words: "I was counting on you." Two: Give me a minute with a chatbot, and I can write a great defense. Three: There’s one detail I might’ve left out of the prompt. Four: I told them I’d be there. Each card carries the labels Control Your World, Contruil, and Before You Open the App, Timothy Wheels.` >}}
+
 In three experiments, researchers studying AI and conflict found that people who got overly agreeable AI responses felt more certain they were right and said they were less willing to make amends. And people actually preferred those responses.
 
 In one of those experiments, people talked through a real conflict from their own lives, then wrote a note to the other person. When the AI had pushed back, 75% of those notes admitted fault or apologized. When the AI had just agreed, 50% did. The researchers call that count early, not proof. It still stuck with me.
 
 I can see why people preferred the agreeable answers. It feels good to be right. Especially when you suspect you might be wrong.
+
+{{< figure src="/images/blog/before-you-open-the-app-research.webp" width="540" alt=`Dark card that reads: Researchers found people preferred AI answers that told them they were right. Source line: Cheng et al., Science, March 2026.` >}}
 
 Think about the last time you looked something up. Pew Research Center found that people clicked a traditional Google result on 8% of visits with an AI summary and 15% without one. Those numbers can’t tell me why anybody stopped looking. They do make me wonder how often I’d read past a summary I already agreed with.
 
@@ -57,6 +61,8 @@ For me, getting quiet means giving myself time to finish a thought before I go l
 
 Try it before you open an app for advice. Finish two sentences in your own words. “Here’s what I think happened.” Then, “Here’s what I might be leaving out.”
 
+{{< figure src="/images/blog/before-you-open-the-app-before-you-open.webp" width="540" alt=`Dark card that reads: Before you open the app, finish your own thought. Full essay: link in bio.` >}}
+
 Take that text. My first thought might be, “They have no idea what I went through that day.”
 
 Give it another minute.
@@ -70,6 +76,8 @@ Now I can pick up the same phone and make a different call.
 “I told you I’d be there. I didn’t show up, and I should’ve called. I’m sorry. What happened after that?”
 
 Then I need to get quiet again. This time so I can hear the answer.
+
+{{< essay-video src="/images/blog/before-you-open-the-app-clip.mp4" poster="/images/blog/before-you-open-the-app-clip-poster.webp" loop="false" maxwidth="360px" caption="Sound on: I read the text-message part aloud." label="Video, 55 seconds, with Timothy Wheels reading aloud. The screen shows the title Before You Open the App and the words I was counting on you, above a cyan waveform that moves with his voice. It ends on a card: Full essay on my blog. Link in bio." >}}
 
 **Think big, then build**
 
