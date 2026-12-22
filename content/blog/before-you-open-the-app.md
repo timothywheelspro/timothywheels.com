@@ -47,7 +47,7 @@ I can see why people preferred the agreeable answers. It feels good to be right.
 
 Think about the last time you looked something up. Pew Research Center found that people clicked a traditional Google result on 8% of visits with an AI summary and 15% without one. Those numbers can’t tell me why anybody stopped looking. They do make me wonder how often I’d read past a summary I already agreed with.
 
-At one high school in Türkiye, students using a basic chatbot scored higher on math practice, then scored about 17% lower on an unaided exam than classmates who practiced without AI. Most of them had asked the chatbot for the answer and copied it. And they believed they’d learned just as much as everyone else. A version designed to give hints largely avoided that penalty.
+At one high school in Türkiye, students using a basic chatbot scored higher on math practice, then scored about 17% lower on an unaided exam than classmates who practiced without AI. Most of them had asked the chatbot for the answer. And they believed they’d learned just as much as everyone else. A version designed to give hints largely avoided that penalty.
 
 What concerns me is the practice we give up. The practice of checking a source. Working through a problem. Asking ourselves, “Hold on. Where was I wrong?”
 
