@@ -61,7 +61,7 @@ For me, getting quiet means giving myself time to finish a thought before I go l
 
 Try it before you open an app for advice. Finish two sentences in your own words. “Here’s what I think happened.” Then, “Here’s what I might be leaving out.”
 
-{{< figure src="/images/blog/before-you-open-the-app-before-you-open.webp" width="540" alt=`Dark card that reads: Before you open the app, finish your own thought. Full essay: link in bio.` >}}
+{{< figure src="/images/blog/before-you-open-the-app-before-you-open.webp" width="540" alt=`Dark card that reads: Before you open the app, finish your own thought.` >}}
 
 Take that text. My first thought might be, “They have no idea what I went through that day.”
 
