@@ -2,8 +2,8 @@
 title: "Before You Open the App"
 author: "Timothy Wheels | Awareness In Action"
 slug: "before-you-open-the-app"
-description: "Before you let an app finish your thought, finish it yourself. Two studies, one text message, and the practice we give up."
-summary: "Two studies found that AI built to agree with us can feel better and leave us worse at the part that counts later. What a quiet minute before the app gives back."
+description: "Before you let an app finish your thought, finish it yourself. One text message and the practice we give up."
+summary: "I can ask a chatbot to help me explain why I was right. What if I left out the one detail that matters? Two sentences to finish before you open the app."
 date: 2027-01-14
 draft: false
 layout: essay
@@ -15,7 +15,7 @@ cover:
   relative: false
 ---
 
-**Before you let an app finish your thought, finish it yourself. Two studies, one text message, and the practice we give up.**
+**Before you let an app finish your thought, finish it yourself. One text message and the practice we give up.**
 
 You ever pull your phone out to see what time it is, put it back in your pocket, then have to pull it right back out because you still don’t know what time it is?
 
@@ -39,15 +39,13 @@ If I spend the next ten minutes thinking about how to defend myself, I can miss 
 
 In three experiments, researchers studying AI and conflict found that people who got overly agreeable AI responses felt more certain they were right and said they were less willing to make amends. And people actually preferred those responses.
 
-In one of those experiments, people talked through a real conflict from their own lives, then wrote a note to the other person. When the AI had pushed back, 75% of those notes admitted fault or apologized. When the AI had just agreed, 50% did. The researchers call that count early, not proof. It still stuck with me.
-
 I can see why people preferred the agreeable answers. It feels good to be right. Especially when you suspect you might be wrong.
 
 {{< figure src="/images/blog/before-you-open-the-app-research.webp" width="540" alt=`Dark card that reads: Researchers found people preferred AI answers that told them they were right. Source line: Cheng et al., Science, March 2026.` >}}
 
 Think about the last time you looked something up. Pew Research Center found that people clicked a traditional Google result on 8% of visits with an AI summary and 15% without one. Those numbers can’t tell me why anybody stopped looking. They do make me wonder how often I’d read past a summary I already agreed with.
 
-At one high school in Türkiye, students using a basic chatbot scored higher on math practice, then scored about 17% lower on an unaided exam than classmates who practiced without AI. Most of them had asked the chatbot for the answer. And they believed they’d learned just as much as everyone else. A version designed to give hints largely avoided that penalty.
+At one high school in Türkiye, students using a basic chatbot scored higher on math practice. When they took an exam without it, their scores averaged about 17% lower than those of classmates who’d practiced without AI. The researchers found signs of students copying answers. The students didn’t think they’d learned any less. A version designed to give hints largely avoided that drop.
 
 What concerns me is the practice we give up. The practice of checking a source. Working through a problem. Asking ourselves, “Hold on. Where was I wrong?”
 
@@ -87,7 +85,7 @@ Say I want to help a thousand people pass a certification exam. I can spend all 
 
 Here’s what I’d like to know. Can one person explain one answer after they close the app?
 
-That’s the same test that high school ran. Take the tool away, and see what’s left.
+Take the tool away, and see what’s left.
 
 I can sit down with somebody, let them work through a question and ask why they picked that answer. Then I can change one detail and see if their reasoning still holds. If my explanation confused them, I’ve got work to do.
 
@@ -107,6 +105,6 @@ This is how you Control Your World.
 
 **References & context**
 
-*Cheng, M., et al. (2026), [“Sycophantic AI decreases prosocial intentions and promotes dependence,”](https://doi.org/10.1126/science.aec8352) Science 391(6792): three experiments with 2,405 U.S. adults; the authors label the 75% versus 50% note count exploratory. Bastani, H., et al. (2025), [“Generative AI without guardrails can harm learning: Evidence from high school mathematics,”](https://doi.org/10.1073/pnas.2422633122) PNAS 122(26): about 1,000 high school students in Türkiye, fall 2023. Pew Research Center (July 22, 2025), [“Google users are less likely to click on links when an AI summary appears in the results”](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/): March 2025 browsing data from 900 U.S. adults. The quiet practice in this essay is the author’s own; neither study tested it.*
+*Cheng, M., et al. (2026), [“Sycophantic AI decreases prosocial intentions and promotes dependence,”](https://doi.org/10.1126/science.aec8352) Science 391(6792). Three experiments with 2,405 participants measured how certain people felt and how willing they said they were to make amends. Bastani, H., et al. (2025), [“Generative AI without guardrails can harm learning: Evidence from high school mathematics,”](https://doi.org/10.1073/pnas.2422633122) PNAS 122(26). The researchers compared practice and unaided exam scores for nearly 1,000 high school students in Türkiye. Pew Research Center (July 22, 2025), [“Google users are less likely to click on links when an AI summary appears in the results”](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/). The analysis covered March 2025 browsing data from 900 U.S. adults. The two-sentence exercise is the author’s own. None of these studies tested it.*
 
 *Timothy Wheels is a U.S. Air Force veteran, founder of Contruil LLC, and author of* Get Rich or Get Free. *He builds Control Your World — a human-led architecture for routing your own attention, energy, and decisions instead of leasing them out.*
