@@ -30,7 +30,7 @@ jobs:
       PR: "72"
       TARGET_DATE: "2027-01-14"
       # Approved content: each changed file and its git blob hash when Fly approved it.
-      APPROVED_FILES: "content/blog/before-you-open-the-app.md:ee23f7c7e0b2212ee5111fedd27ac26a8662ee79 static/images/blog/before-you-open-the-app-cover.png:d0b137149245f826230ae24e63081206033714dd"
+      APPROVED_FILES: "content/blog/before-you-open-the-app.md:69547edb2f1515853c41185c4636a50c5f12ebea static/images/blog/before-you-open-the-app-before-you-open.webp:41ce011090e312e9cb5bb4ef1d245c24ff24ac99 static/images/blog/before-you-open-the-app-clip-poster.webp:649de4aca799529e73136984eb4efa5b799a0a37 static/images/blog/before-you-open-the-app-clip.mp4:6df80f189d1af1d37ca0a7863989152be5c32ba6 static/images/blog/before-you-open-the-app-cover.png:d0b137149245f826230ae24e63081206033714dd static/images/blog/before-you-open-the-app-research.webp:fff515c9a5aa31184bdd94670131dbeaa65e5295 static/images/blog/before-you-open-the-app-scene.webp:3b6086b7506484b93b6a78569c4c3b0fbdb8fb57"
     steps:
       - name: Merge the approved pull request
         id: merge
