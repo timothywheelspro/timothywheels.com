@@ -2,7 +2,7 @@
 title: "The Screen Said Done. The Door Said Nothing."
 author: "Timothy Wheels | Awareness In Action"
 slug: "the-screen-said-done"
-description: "A delivery app said my order was fulfilled. My door said nothing. Who actually answers when the information fails, and what to check before you escalate."
+description: "The app said my order was fulfilled. My doorstep said otherwise. The food was real the whole time. What failed was the information, and I paid for that in time and miles."
 summary: "A delivery app said my order was fulfilled. My door said nothing. Who actually answers when the information fails, and what to check before you escalate."
 date: 2027-01-07
 draft: false
@@ -15,7 +15,7 @@ cover:
   relative: false
 ---
 
-*The app said my order was fulfilled. My doorstep said otherwise. The food was real the whole time. What failed was the information, and I paid for that in time and miles.*
+**The app said my order was fulfilled. My doorstep said otherwise. The food was real the whole time. What failed was the information, and I paid for that in time and miles.**
 
 There's a stretch of every delivery receipt I never used to read. The part under the food.
 
@@ -55,7 +55,7 @@ So picture the counter. The store points me to DoorDash. DoorDash's contract poi
 
 That gap isn't an accident. It's where the customer lives in a two-company deal.
 
-{{< figure src="/images/blog/screen-said-done_chain-diagram_v1.jpg" alt="Diagram: you pay the store, the store hires the driver, the store tells you to contact the delivery company, delivery complaints are reported by the store, and you have no account with the delivery company." >}}
+{{< figure src="/images/blog/screen-said-done_chain-diagram_v1.jpg" width="540" alt="Diagram: you pay the store, the store hires the driver, the store tells you to contact the delivery company, delivery complaints are reported by the store, and you have no account with the delivery company." >}}
 
 What changes is the size of the ask. When an order never arrives, you ask for your money back. When it arrives late with no word, the honest ask is smaller: an answer, and maybe the fees for a service that didn't work the way it promised. A replacement sandwich fixes the food. It doesn't answer for the fees you paid while the app told you nothing.
 
