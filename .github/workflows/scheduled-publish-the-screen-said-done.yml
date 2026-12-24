@@ -30,7 +30,7 @@ jobs:
       PR: "77"
       TARGET_DATE: "2027-01-07"
       # Approved content: each changed file and its git blob hash when Fly approved it.
-      APPROVED_FILES: "content/blog/the-screen-said-done.md:7eeac23fb5758d7c9c7e9cb43cbb9473f7fbb138 static/images/blog/screen-said-done_chain-diagram_v1.jpg:5015bf225bd047aed5552017b9d3b91f9760426e static/images/blog/screen-said-done_header_v1.jpg:a7b9c6b80f6685ff3843e7934912a89f965fef0f"
+      APPROVED_FILES: "content/blog/the-screen-said-done.md:c821266e6da6ef606af57183610e2c6f7c601826 static/images/blog/screen-said-done_chain-diagram_v1.jpg:5015bf225bd047aed5552017b9d3b91f9760426e static/images/blog/screen-said-done_header_v1.jpg:a7b9c6b80f6685ff3843e7934912a89f965fef0f"
     steps:
       - name: Merge the approved pull request
         id: merge
