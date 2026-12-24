@@ -13,6 +13,7 @@ on:
   workflow_dispatch: # run by hand to publish early
 
 permissions:
+  checks: read # read the smoke and Cloudflare results after an update
   contents: write
   pull-requests: write
   actions: write # lets the catch-up step start pr-check.yml (gh workflow run)
@@ -30,7 +31,7 @@ jobs:
       PR: "72"
       TARGET_DATE: "2027-01-14"
       # Approved content: each changed file and its git blob hash when Fly approved it.
-      APPROVED_FILES: "content/blog/before-you-open-the-app.md:69547edb2f1515853c41185c4636a50c5f12ebea static/images/blog/before-you-open-the-app-before-you-open.webp:41ce011090e312e9cb5bb4ef1d245c24ff24ac99 static/images/blog/before-you-open-the-app-clip-poster.webp:649de4aca799529e73136984eb4efa5b799a0a37 static/images/blog/before-you-open-the-app-clip.mp4:6df80f189d1af1d37ca0a7863989152be5c32ba6 static/images/blog/before-you-open-the-app-cover.png:d0b137149245f826230ae24e63081206033714dd static/images/blog/before-you-open-the-app-research.webp:fff515c9a5aa31184bdd94670131dbeaa65e5295 static/images/blog/before-you-open-the-app-scene.webp:3b6086b7506484b93b6a78569c4c3b0fbdb8fb57"
+      APPROVED_FILES: "content/blog/before-you-open-the-app.md:0d916cb42e638555d2e6a2e1414829d387618231 static/images/blog/before-you-open-the-app-before-you-open.webp:41ce011090e312e9cb5bb4ef1d245c24ff24ac99 static/images/blog/before-you-open-the-app-clip-poster.webp:649de4aca799529e73136984eb4efa5b799a0a37 static/images/blog/before-you-open-the-app-clip.mp4:7dffe373c138fa0d64139c93cf7e0572f57eaafe static/images/blog/before-you-open-the-app-cover.png:d0b137149245f826230ae24e63081206033714dd static/images/blog/before-you-open-the-app-research.webp:fff515c9a5aa31184bdd94670131dbeaa65e5295 static/images/blog/before-you-open-the-app-scene.webp:3b6086b7506484b93b6a78569c4c3b0fbdb8fb57"
     steps:
       - name: Merge the approved pull request
         id: merge
@@ -92,6 +93,12 @@ jobs:
             fi
           fi
           head="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
+          # Pin this final file check to the head used for the merge.
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | .filename + ":" + .sha' | sort)"
+          if [ "$actual" != "$expected" ] || [ "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)" != "$head" ]; then
+            echo "::error::PR #$PR changed before merge. Nothing was published."
+            exit 1
+          fi
           if [ "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = "true" ]; then
             gh pr ready "$PR" --repo "$GITHUB_REPOSITORY"
           fi
