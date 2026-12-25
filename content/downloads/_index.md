@@ -32,5 +32,3 @@ Free resources from the Control Your World (CYW) framework. Use, share, and adap
 If these resources help you, you can support ongoing research, free literature, and advocacy materials.
 
 - **Contribute:** [timothy@contruil.com](mailto:timothy@contruil.com?subject=Support%20CYW%20Research)
-
-If you'd like a direct payment link (Stripe, PayPal, Ko-fi, or GitHub Sponsors), share it and I'll wire it in.
