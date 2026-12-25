@@ -111,8 +111,3 @@ Across all cases, CYW consistently:
 - For educators: Apply CYW to design learning that sticks
 - For organizations: Use CYW to align systems with human reality
 - For communities: Shift from blame to structure-driven solutions
-
-If you want, I can:
-- Expand one case into a full narrative walkthrough
-- Create a 1-page visual case study deck
-- Map these cases to your audience (students, nonprofits, investors)
