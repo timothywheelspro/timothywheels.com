@@ -13,8 +13,18 @@
   .rn26-pair { max-width: 640px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; align-items: start; }
   .rn26-pair--single { max-width: 380px; grid-template-columns: 1fr; }
 }
+.rn26-tl-list { display: none; }
+@media (max-width: 639px) {
+  .rn26-tl-svg { display: none !important; }
+  .rn26-tl-list { display: block; list-style: none; margin: 8px 0 0; padding: 0 0 0 22px; border-left: 3px solid #00e5c8; }
+  .rn26-tl-list li { position: relative; margin: 0 0 22px; padding: 0; }
+  .rn26-tl-list li:last-child { margin-bottom: 0; }
+  .rn26-tl-list li::before { content: ""; position: absolute; left: -31px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #0a0c0f; border: 3px solid #00e5c8; }
+  .rn26-tl-list .d { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; color: #00e5c8; }
+  .rn26-tl-list .t { display: block; margin-top: 2px; font-family: var(--f-display); font-size: 28px; line-height: 1; color: #fff; }
+}
 </style>
-<svg viewBox="0 0 1040 300" role="img" aria-label="A 2026 timeline from January to December. Markers: April 4, Get Rich or Get Free published. October 11, Cert Drill goes live. November 19, November 26 and December 19, Awareness In Action Comics Season 1, Issues 1 to 3. December 21, public Kaggle notebook.">
+<svg class="rn26-tl-svg" viewBox="0 0 1040 300" role="img" aria-label="A 2026 timeline from January to December. Markers: April 4, Get Rich or Get Free published. October 11, Cert Drill goes live. November 19, November 26 and December 19, Awareness In Action Comics Season 1, Issues 1 to 3. December 21, public Kaggle notebook.">
   <line x1="40" y1="150" x2="1000" y2="150" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
   <line class="draw" x1="40" y1="150" x2="1000" y2="150" stroke="#00e5c8" stroke-width="3"/>
   <g font-family="Space Mono, monospace" font-size="14" fill="#96a0a8" letter-spacing="1" text-anchor="middle">
@@ -46,6 +56,12 @@
     <text x="1000" y="76" text-anchor="end" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">DEC 21</text>
   </g>
 </svg>
+<ol class="rn26-tl-list" aria-hidden="true">
+  <li><span class="d">APR 4</span><span class="t">The book</span></li>
+  <li><span class="d">OCT 11</span><span class="t">Cert Drill</span></li>
+  <li><span class="d">NOV 19 · NOV 26 · DEC 19</span><span class="t">Comics 1–3</span></li>
+  <li><span class="d">DEC 21</span><span class="t">Kaggle notebook</span></li>
+</ol>
 <div class="fg-cards rn26-cards">
   <div class="fg-card pop" style="--d:.1s"><span class="fg-card__n">Section 01</span><span class="fg-card__h">Shipped</span><span class="fg-card__p">A book, an app, three comic issues, more than a dozen essays, a public notebook.</span></div>
   <div class="fg-card pop" style="--d:.3s"><span class="fg-card__n">Section 02</span><span class="fg-card__h">Fixed</span><span class="fg-card__p">Corrections from the people who tested it, now in the app.</span></div>
