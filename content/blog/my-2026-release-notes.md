@@ -25,15 +25,21 @@ Year-in-review videos. Big numbers set to music. Every launch, none of the slips
 
 Nobody's lying, exactly. The feed just rewards whoever cuts the best trailer, so that's what most of us post. Scroll long enough and your own year, the real one with the bug list still attached, starts to feel like it doesn't count.
 
-A trailer is built to sell. Release notes are built so somebody can trust the thing they're about to use.
+{{< pull >}}A trailer is built to sell. Release notes are built so somebody can trust the thing they're about to use.{{< /pull >}}
 
 So I wrote release notes for my year instead. Four sections, same as I'd write for software.
+
+{{< essay-figure name="release-2026-timeline" label="Fig. 01 / The changelog" title="2026, release by release" caption="Ship dates from timothywheels.com, the Awareness In Action Comics archive and the public Kaggle notebook." >}}
 
 **Shipped**
 
 *Get Rich or Get Free* came out April 4. Cert Drill, a free, offline Security+ flashcard and quiz app, went live October 11. Awareness In Action Comics put out Season 1, Issues 1 through 3. I published more than a dozen Awareness In Action essays. And on December 21, I posted a public Kaggle notebook on my quantum circuit compilation work, open for anyone to run or fork.
 
-Shipped means someone can use it without me in the room.
+<figure style="margin:2rem auto;max-width:300px;"><a href="https://getrichorgetfree.com"><img src="/images/blog/my-2026-release-notes-book-cover.jpg" alt="The cover of Get Rich or Get Free by Timothy I. Wheels" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px;"></a><figcaption style="text-align:center;font-size:0.85em;opacity:0.7;margin-top:0.5rem;">Get Rich or Get Free, published April 4, 2026</figcaption></figure>
+
+{{< essay-video src="/videos/comics/s1i3/AIA_S1I3_01_Cover.mp4" poster="/images/comics/s1i3/AIA_S1I3_01_Cover.png" label="Animated cover of Awareness In Action Comics, Season 1, Issue 3: The Missing Detail" caption="Awareness In Action Comics, Season 1, Issue 3: The Missing Detail" >}}
+
+{{< pull >}}Shipped means someone can use it without me in the room.{{< /pull >}}
 
 **Fixed**
 
@@ -41,7 +47,7 @@ Classmates and peers tested Cert Drill and told me what was off. A confusing FAQ
 
 The Kaggle notebook went public for the same reason. Anyone can check it, rerun it and tell me where it breaks.
 
-A fix you can see beats a feature you have to take on faith.
+{{< pull >}}A fix you can see beats a feature you have to take on faith.{{< /pull >}}
 
 **Hardened**
 
@@ -49,11 +55,13 @@ This is the section nobody puts in a trailer. This fall I wrote a one-page plan 
 
 It doesn't look like progress. Nothing new appears on the screen.
 
-It's the reason there's a next release at all.
+{{< pull >}}It's the reason there's a next release at all.{{< /pull >}}
 
 **Known issues**
 
 The comic was planned to come out weekly through December. Three issues are out. That's the honest line, and it goes in the notes.
+
+{{< essay-video src="/videos/comics/s1i2/AIA_S1I2_05_Virgils_Question.mp4" poster="/images/comics/s1i2/AIA_S1I2_05_Virgils_Question_poster.png" label="Animated panel from Awareness In Action Comics, Season 1, Issue 2: Virgil asks a question" caption="Awareness In Action Comics, Season 1, Issue 2: Virgil's question" >}}
 
 That's not a confession. That's next year's roadmap, written down where I can see it.
 
