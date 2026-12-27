@@ -1,3 +1,19 @@
+<style>
+/* Scoped to the 2026 release notes post. Kept here so the page carries its own layout. */
+.rn26-cards { display: grid; gap: 22px; margin-top: 44px; }
+.rn26-cards .fg-card { margin: 0; }
+@media (min-width: 640px) { .rn26-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .rn26-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rn26-pair { display: grid; gap: 40px; margin: 3.2rem auto; max-width: 340px; }
+.rn26-pair__item { margin: 0; }
+.rn26-pair__item img, .rn26-pair__item video { width: 100%; height: auto; display: block; border-radius: 6px; }
+.rn26-pair__item a { box-shadow: none; }
+.rn26-pair__item figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.85em; line-height: 1.45; opacity: 0.75; }
+@media (min-width: 700px) {
+  .rn26-pair { max-width: 640px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; align-items: start; }
+  .rn26-pair--single { max-width: 380px; grid-template-columns: 1fr; }
+}
+</style>
 <svg viewBox="0 0 1040 300" role="img" aria-label="A 2026 timeline from January to December. Markers: April 4, Get Rich or Get Free published. October 11, Cert Drill goes live. November 19, November 26 and December 19, Awareness In Action Comics Season 1, Issues 1 to 3. December 21, public Kaggle notebook.">
   <line x1="40" y1="150" x2="1000" y2="150" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
   <line class="draw" x1="40" y1="150" x2="1000" y2="150" stroke="#00e5c8" stroke-width="3"/>
@@ -17,10 +33,9 @@
     <text x="776" y="262" text-anchor="end" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">OCT 11</text>
   </g>
   <g class="pop" style="--d:.5s">
-    <circle cx="891" cy="150" r="9" fill="#0a0c0f" stroke="#00e5c8" stroke-width="4"/>
-    <circle cx="912" cy="150" r="9" fill="#0a0c0f" stroke="#00e5c8" stroke-width="4"/>
-    <circle cx="960" cy="150" r="9" fill="#0a0c0f" stroke="#00e5c8" stroke-width="4"/>
-    <line x1="940" y1="196" x2="940" y2="214" stroke="#00e5c8" stroke-width="2"/>
+    <line x1="891" y1="150" x2="960" y2="150" stroke="#00e5c8" stroke-width="10" stroke-linecap="round"/>
+    <line x1="891" y1="150" x2="960" y2="150" stroke="#0a0c0f" stroke-width="4" stroke-linecap="round"/>
+    <line x1="960" y1="158" x2="960" y2="214" stroke="#00e5c8" stroke-width="2"/>
     <text x="1000" y="240" text-anchor="end" font-family="Bebas Neue, Impact, sans-serif" font-size="30" fill="#ffffff">COMICS 1–3</text>
     <text x="1000" y="262" text-anchor="end" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">NOV 19 · 26 · DEC 19</text>
   </g>
@@ -31,7 +46,7 @@
     <text x="1000" y="76" text-anchor="end" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">DEC 21</text>
   </g>
 </svg>
-<div class="fg-cards fg-cards--4">
+<div class="fg-cards rn26-cards">
   <div class="fg-card pop" style="--d:.1s"><span class="fg-card__n">Section 01</span><span class="fg-card__h">Shipped</span><span class="fg-card__p">A book, an app, three comic issues, more than a dozen essays, a public notebook.</span></div>
   <div class="fg-card pop" style="--d:.3s"><span class="fg-card__n">Section 02</span><span class="fg-card__h">Fixed</span><span class="fg-card__p">Corrections from the people who tested it, now in the app.</span></div>
   <div class="fg-card pop" style="--d:.5s"><span class="fg-card__n">Section 03</span><span class="fg-card__h">Hardened</span><span class="fg-card__p">A one-page plan for 11 days without me.</span></div>

@@ -229,8 +229,6 @@ body { overflow-x: clip; }
 
 .fg-cards { display: grid; gap: 14px; margin-top: 36px; }
 @media (min-width: 760px) { .fg-cards--3 { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 640px) { .fg-cards--4 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 980px) { .fg-cards--4 { grid-template-columns: repeat(4, 1fr); } }
 .fg-card { display: block; padding: 20px 22px 22px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid var(--aia-cyan); }
 .fg-card__n { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--aia-cyan); }
 .fg-card__h { display: block; margin-top: 8px; font-family: var(--f-display); font-size: 32px; line-height: 1; color: var(--aia-white); }
