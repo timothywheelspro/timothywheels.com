@@ -38,8 +38,8 @@ So I wrote release notes for my year instead. Four sections, same as I'd write f
 {{< pull >}}Shipped means someone can use it without me in the room.{{< /pull >}}
 
 <div class="rn26-pair">
-<figure class="rn26-pair__item"><a href="https://getrichorgetfree.com"><img src="/images/blog/my-2026-release-notes-book-cover.jpg" alt="The cover of Get Rich or Get Free by Timothy I. Wheels" width="600" height="960" loading="lazy"></a><figcaption>Get Rich or Get Free, published April 4, 2026</figcaption></figure>
-<figure class="rn26-pair__item essay-video"><video src="/videos/comics/s1i3/AIA_S1I3_01_Cover.mp4" poster="/images/comics/s1i3/AIA_S1I3_01_Cover.png" width="1122" height="1402" data-autoplay-visible controls muted playsinline loop preload="metadata" aria-label="Animated cover of Awareness In Action Comics, Season 1, Issue 3: The Missing Detail"></video><figcaption>Awareness In Action Comics, Season 1, Issue 3: The Missing Detail</figcaption></figure>
+<figure class="rn26-pair__item rn26-pair__item--book"><a href="https://getrichorgetfree.com"><img src="/images/blog/my-2026-release-notes-book-cover.jpg" alt="The cover of Get Rich or Get Free by Timothy I. Wheels" width="600" height="960" loading="lazy"></a><figcaption>Get Rich or Get Free, April 2026</figcaption></figure>
+<figure class="rn26-pair__item rn26-pair__item--comic"><a href="/comics/season-1-issue-3/"><img src="/images/blog/my-2026-release-notes-issue3-cover.jpg" alt="The cover of Awareness In Action Comics, Season 1, Issue 3: The Missing Detail" width="600" height="750" loading="lazy"></a><figcaption>Awareness In Action Comics, Issue 3</figcaption></figure>
 </div>
 
 **Fixed**
