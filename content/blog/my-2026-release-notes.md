@@ -42,6 +42,17 @@ So I wrote release notes for my year instead. Four sections, same as I'd write f
 <figure class="rn26-pair__item rn26-pair__item--comic"><a href="/comics/season-1-issue-3/"><img src="/images/blog/my-2026-release-notes-issue3-cover.jpg" alt="The cover of Awareness In Action Comics, Season 1, Issue 3: The Missing Detail" width="600" height="750" loading="lazy"></a><figcaption>Awareness In Action Comics, Issue 3</figcaption></figure>
 </div>
 
+<div class="rn26-apps">
+<p class="rn26-apps__label">Free tools you can open today</p>
+<div class="rn26-apps__grid">
+<a class="rn26-app" href="https://certdrill.timothywheels.com"><span class="rn26-app__h">Cert Drill</span><span class="rn26-app__p">Security+ and Network+ flashcards and quizzes.</span><span class="rn26-app__u">certdrill.timothywheels.com</span></a>
+<a class="rn26-app" href="https://licensedrill.timothywheels.com"><span class="rn26-app__h">License Drill</span><span class="rn26-app__p">Virginia Life &amp; Health and FINRA exam practice.</span><span class="rn26-app__u">licensedrill.timothywheels.com</span></a>
+<a class="rn26-app" href="https://contruil.com/tools/router"><span class="rn26-app__h">Which AI Should Do This?</span><span class="rn26-app__p">Pick a task, get the model to use and a second one to check it.</span><span class="rn26-app__u">contruil.com/tools/router</span></a>
+<a class="rn26-app" href="https://timothywheels.com/tracker/"><span class="rn26-app__h">Layer 0 Budget Tracker</span><span class="rn26-app__p">A free spreadsheet to map your survival floor.</span><span class="rn26-app__u">timothywheels.com/tracker</span></a>
+<a class="rn26-app" href="https://cyw-os.com/tools/contruil-capital-dashboard"><span class="rn26-app__h">Contruil Capital Dashboard</span><span class="rn26-app__p">A public sample dataset you can download and verify.</span><span class="rn26-app__u">cyw-os.com</span></a>
+</div>
+</div>
+
 **Fixed**
 
 Classmates and peers tested Cert Drill and told me what was off. A confusing FAQ answer. A gap in the help and troubleshooting section. Those fixes are in the app now, and the app is better than the version I launched.
