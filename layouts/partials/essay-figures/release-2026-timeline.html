@@ -1,0 +1,79 @@
+<style>
+/* Scoped to the 2026 release notes post. Kept here so the page carries its own layout. */
+.rn26-cards { display: grid; gap: 22px; margin-top: 44px; }
+.rn26-cards .fg-card { margin: 0; }
+@media (min-width: 640px) { .rn26-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .rn26-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rn26-pair { display: grid; gap: 48px; margin: 3.2rem auto; max-width: 250px; }
+.rn26-pair--single { max-width: 340px; }
+.rn26-pair__item { margin: 0; }
+.rn26-pair__item img, .rn26-pair__item video { width: 100%; height: auto; display: block; border-radius: 6px; }
+.rn26-pair__item a { box-shadow: none; }
+.rn26-pair__item figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.85em; line-height: 1.45; opacity: 0.75; }
+@media (min-width: 700px) {
+  .rn26-pair { max-width: none; grid-template-columns: 0.625fr 0.8fr; gap: 24px; align-items: start; }
+  .rn26-pair--single { max-width: 380px; grid-template-columns: 1fr; }
+}
+.rn26-tl-list { display: none; }
+@media (max-width: 639px) {
+  .rn26-tl-svg { display: none !important; }
+  .rn26-tl-list { display: block; list-style: none; margin: 8px 0 0; padding: 0 0 0 22px; border-left: 3px solid #00e5c8; }
+  .rn26-tl-list li { position: relative; margin: 0 0 22px; padding: 0; }
+  .rn26-tl-list li:last-child { margin-bottom: 0; }
+  .rn26-tl-list li::before { content: ""; position: absolute; left: -31px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #0a0c0f; border: 3px solid #00e5c8; }
+  .rn26-tl-list .d { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; color: #00e5c8; }
+  .rn26-tl-list .t { display: block; margin-top: 2px; font-family: var(--f-display); font-size: 28px; line-height: 1; color: #fff; }
+}
+.rn26-apps { margin: 3rem 0 3.2rem; }
+.rn26-apps__label { margin: 0 0 14px !important; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--essay-accent); }
+.rn26-apps__grid { display: grid; gap: 14px; }
+@media (min-width: 640px) { .rn26-apps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rn26-app:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.rn26-app { display: block; padding: 16px 18px 18px; background: var(--entry); border: 1px solid var(--border); border-top: 3px solid var(--essay-accent); border-radius: 6px; box-shadow: none !important; text-decoration: none; color: var(--primary) !important; }
+.rn26-app:hover { border-color: var(--essay-accent); }
+.rn26-app__h { display: block; font-family: var(--f-display); font-size: 26px; line-height: 1; }
+.rn26-app__p { display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--secondary); }
+.rn26-app__u { display: block; margin-top: 10px; font-family: var(--f-mono); font-size: 12px; color: var(--essay-accent); word-break: break-all; }
+</style>
+<svg class="rn26-tl-svg" viewBox="0 0 1040 300" role="img" aria-label="A 2026 timeline from January to December. Markers: April 4, Get Rich or Get Free published. October 11, Cert Drill goes live. November 19, November 26 and December 19, Awareness In Action Comics Season 1, Issues 1 to 3. December 21, public Kaggle notebook.">
+  <line x1="40" y1="150" x2="1000" y2="150" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+  <line class="draw" x1="40" y1="150" x2="1000" y2="150" stroke="#00e5c8" stroke-width="3"/>
+  <g font-family="Space Mono, monospace" font-size="14" fill="#96a0a8" letter-spacing="1" text-anchor="middle">
+    <text x="40" y="186">JAN</text><text x="120" y="186">FEB</text><text x="200" y="186">MAR</text><text x="280" y="186">APR</text><text x="360" y="186">MAY</text><text x="440" y="186">JUN</text><text x="520" y="186">JUL</text><text x="600" y="186">AUG</text><text x="680" y="186">SEP</text><text x="760" y="186">OCT</text><text x="840" y="186">NOV</text><text x="920" y="186">DEC</text>
+  </g>
+  <g class="pop" style="--d:.1s">
+    <circle cx="290" cy="150" r="14" fill="#00e5c8"/>
+    <line x1="290" y1="136" x2="290" y2="84" stroke="#00e5c8" stroke-width="2"/>
+    <text x="290" y="54" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="30" fill="#ffffff">THE BOOK</text>
+    <text x="290" y="76" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">APR 4</text>
+  </g>
+  <g class="pop" style="--d:.3s">
+    <circle cx="789" cy="150" r="14" fill="#0a0c0f" stroke="#00e5c8" stroke-width="4"/>
+    <line x1="789" y1="164" x2="789" y2="222" stroke="#00e5c8" stroke-width="2"/>
+    <text x="776" y="240" text-anchor="end" font-family="Bebas Neue, Impact, sans-serif" font-size="30" fill="#ffffff">CERT DRILL</text>
+    <text x="776" y="262" text-anchor="end" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">OCT 11</text>
+  </g>
+  <g class="pop" style="--d:.5s">
+    <line x1="891" y1="150" x2="960" y2="150" stroke="#00e5c8" stroke-width="12" stroke-linecap="round"/>
+    <line x1="960" y1="158" x2="960" y2="214" stroke="#00e5c8" stroke-width="2"/>
+    <text x="1000" y="240" text-anchor="end" font-family="Bebas Neue, Impact, sans-serif" font-size="30" fill="#ffffff">COMICS 1–3</text>
+    <text x="1000" y="262" text-anchor="end" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">NOV 19 · 26 · DEC 19</text>
+  </g>
+  <g class="pop" style="--d:.7s">
+    <circle cx="985" cy="150" r="7" fill="#00e5c8"/>
+    <line x1="985" y1="140" x2="985" y2="84" stroke="#00e5c8" stroke-width="2"/>
+    <text x="1000" y="54" text-anchor="end" font-family="Bebas Neue, Impact, sans-serif" font-size="30" fill="#ffffff">KAGGLE NOTEBOOK</text>
+    <text x="1000" y="76" text-anchor="end" font-family="Space Mono, monospace" font-size="14" fill="#00e5c8">DEC 21</text>
+  </g>
+</svg>
+<ol class="rn26-tl-list">
+  <li><span class="d">APR 4</span><span class="t">The book</span></li>
+  <li><span class="d">OCT 11</span><span class="t">Cert Drill</span></li>
+  <li><span class="d">NOV 19 · NOV 26 · DEC 19</span><span class="t">Comics 1–3</span></li>
+  <li><span class="d">DEC 21</span><span class="t">Kaggle notebook</span></li>
+</ol>
+<div class="fg-cards rn26-cards">
+  <div class="fg-card pop" style="--d:.1s"><span class="fg-card__n">Section 01</span><span class="fg-card__h">Shipped</span><span class="fg-card__p">A book, free apps, three comic issues, more than a dozen essays, a public notebook.</span></div>
+  <div class="fg-card pop" style="--d:.3s"><span class="fg-card__n">Section 02</span><span class="fg-card__h">Fixed</span><span class="fg-card__p">Corrections from the people who tested it, now in the app.</span></div>
+  <div class="fg-card pop" style="--d:.5s"><span class="fg-card__n">Section 03</span><span class="fg-card__h">Hardened</span><span class="fg-card__p">A one-page plan for 11 days without me.</span></div>
+  <div class="fg-card pop" style="--d:.7s"><span class="fg-card__n">Section 04</span><span class="fg-card__h">Known issues</span><span class="fg-card__p">Written down where I can see them, not cut from the reel.</span></div>
+</div>
