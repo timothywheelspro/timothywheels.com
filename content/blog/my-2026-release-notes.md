@@ -74,7 +74,7 @@ It doesn't look like progress. Nothing new appears on the screen.
 The comic was planned to come out weekly through December. Three issues are out. That's the honest line, and it goes in the notes.
 
 <div class="rn26-pair rn26-pair--single">
-<figure class="rn26-pair__item essay-video"><video src="/videos/comics/s1i2/AIA_S1I2_05_Virgils_Question.mp4" poster="/images/comics/s1i2/AIA_S1I2_05_Virgils_Question_poster.png" width="1080" height="1350" data-autoplay-visible controls muted playsinline loop preload="metadata" aria-label="Animated panel from Awareness In Action Comics, Season 1, Issue 2: Virgil asks a question"></video><figcaption>Awareness In Action Comics, Season 1, Issue 2: Virgil's question</figcaption></figure>
+<figure class="rn26-pair__item essay-video"><video src="/videos/comics/s1i3/AIA_S1I3_06_The_Missing_Detail.mp4" poster="/images/comics/s1i3/AIA_S1I3_06_The_Missing_Detail.png" width="1080" height="1350" data-autoplay-visible controls muted playsinline loop preload="metadata" aria-label="Animated panel from Awareness In Action Comics, Season 1, Issue 3: The Missing Detail. The hero stares at his phone, where his own earlier text, I'll be there, glows above Nia's message, I was counting on you."></video><figcaption>Awareness In Action Comics, Season 1, Issue 3: The Missing Detail</figcaption></figure>
 </div>
 
 That's not a confession. That's next year's roadmap, written down where I can see it.
