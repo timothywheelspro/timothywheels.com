@@ -11,7 +11,7 @@
 .rn26-pair__item a { box-shadow: none; }
 .rn26-pair__item figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.85em; line-height: 1.45; opacity: 0.75; }
 @media (min-width: 700px) {
-  .rn26-pair { max-width: 620px; grid-template-columns: 0.625fr 0.8fr; gap: 32px; align-items: start; }
+  .rn26-pair { max-width: none; grid-template-columns: 0.625fr 0.8fr; gap: 24px; align-items: start; }
   .rn26-pair--single { max-width: 380px; grid-template-columns: 1fr; }
 }
 .rn26-tl-list { display: none; }
@@ -27,7 +27,7 @@
 .rn26-apps { margin: 3rem 0 3.2rem; }
 .rn26-apps__label { margin: 0 0 14px !important; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--essay-accent); }
 .rn26-apps__grid { display: grid; gap: 14px; }
-@media (min-width: 640px) { .rn26-apps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .rn26-apps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rn26-app:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .rn26-app { display: block; padding: 16px 18px 18px; background: var(--entry); border: 1px solid var(--border); border-top: 3px solid var(--essay-accent); border-radius: 6px; box-shadow: none !important; text-decoration: none; color: var(--primary) !important; }
 .rn26-app:hover { border-color: var(--essay-accent); }
 .rn26-app__h { display: block; font-family: var(--f-display); font-size: 26px; line-height: 1; }
