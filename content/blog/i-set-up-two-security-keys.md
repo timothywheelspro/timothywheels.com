@@ -8,8 +8,9 @@ draft: true
 layout: essay
 ghost: "SURGE"
 cover:
+  video: "/images/blog/i-set-up-two-security-keys-cover.mp4"
   image: "/images/blog/i-set-up-two-security-keys-cover.png"
-  alt: "Plan for the surge. Bar chart of one person's security key setup, in minutes and seconds: first key 12:59, spare about 2:51, computer sign-in with the first key about 3:10, computer sign-in with the spare about 1:46, phone sign-in 5:26. Total 26:12, and 5 of 5 steps worked. One person, one account."
+  alt: "Plan for the surge. Bar chart of one person's security key setup, in minutes and seconds: first key 12:59, spare about 2:51, computer sign-in with the first key about 3:10, computer sign-in with the spare about 1:46, phone sign-in 5:26. Total 26:12, and 5 of 5 steps worked. One person, one account. In the video, the bars rise, then two more slides follow: eight people at the same pace take about 3.5 hours, and on a phone, the sign-in starts first and the key goes last."
   relative: false
 ---
 
