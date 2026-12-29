@@ -90,16 +90,32 @@ The application returned **28 of 28 expected readings** after cutover. The drill
 
 ## Case Studies
 
-### Case 001 — NSLS Outreach System Reset
-Stabilized chapter outreach operations and established continuity systems.  
-→ /case-studies/nsls-outreach-system-reset/
+### [Case 001 — NSLS Outreach System Reset](/case-studies/nsls-outreach-system-reset/)
+*NSLS, DeVry University chapter · September 2025 to present*
 
-### Case 002 — Homelessness & Healing Systems Work
-Built long-term continuity frameworks across fragmented service environments.  
-→ /case-studies/homelessness-healing-systems/
+Turned informal chapter outreach into a documented, repeatable system, then carried it through the year: verifying Class of 2026 graduation eligibility from member records at DeVry Day, and the 2026 Impact Leader Award.
 
-### Case 003 — CYW Integrated Technical Infrastructure
-Designed and deployed a governed technical platform for verifiable systems leadership.  
-→ /case-studies/cyw-technical-infrastructure/
+**[Read Case 001 →](/case-studies/nsls-outreach-system-reset/)**
+
+### [Case 002 — Homelessness & Healing Systems Work](/case-studies/homelessness-healing-systems/)
+*About 2005 to present · Ongoing*
+
+Fifteen to twenty years across shelters, workforce programs and service providers in four cities, and the record-keeping and continuity practices that keep progress from resetting. Tested again in 2026.
+
+**[Read Case 002 →](/case-studies/homelessness-healing-systems/)**
+
+### [Case 003 — CYW Integrated Technical Infrastructure](/case-studies/cyw-technical-infrastructure/)
+*Contruil LLC · 2025 to present*
+
+Owned sites, free public tools and an evidence practice (hashed, timestamped releases and checked AI hand-offs) so anyone can verify what was made, when, and that it hasn't changed.
+
+**[Read Case 003 →](/case-studies/cyw-technical-infrastructure/)**
+
+### [Case 004 — Cert Drill](/case-studies/cert-drill/)
+*Live · October 2026 to present*
+
+Rebuilt the handoff for an offline study app: a pick-your-certification start, a 47-second install walkthrough and a step-by-step setup guide.
+
+**[Read Case 004 →](/case-studies/cert-drill/)**
 
 (More case studies in development.)

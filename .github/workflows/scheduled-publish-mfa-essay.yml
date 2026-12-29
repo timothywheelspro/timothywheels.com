@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write # lets the catch-up step start pr-check.yml (gh workflow run)
 
 concurrency:
   group: scheduled-publish-mfa-essay
@@ -29,7 +30,7 @@ jobs:
       PR: "69"
       TARGET_DATE: "2026-12-30"
       # Approved content: each changed file and its git blob hash when Fly approved it.
-      APPROVED_FILES: "content/blog/stop-asking-people-to-spot-the-fake-page.md:44177c19145101bd8e6d68ec78158eb5294a15af layouts/partials/extend_head.html:8a3796e4532e33eaa7586bcc22066691d6889fc9 static/images/blog/stop-asking-people-to-spot-the-fake-page-cover.png:43c3c344027db81c4774741bc44f1b558d1d8364 static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-1.webp:b9e06dd5fb68eb737f87c4460217961ac18cd342 static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-2.webp:b7debd2f3763a4fae577d3401cb6db475b6a8d8a static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-3.webp:438af901ba0874c2b195ac1d46c06826b49d8e53"
+      APPROVED_FILES: "content/blog/stop-asking-people-to-spot-the-fake-page.md:804b3d59f307dcffe247202f72fc71a79df67cdb layouts/partials/extend_head.html:8a3796e4532e33eaa7586bcc22066691d6889fc9 static/images/blog/stop-asking-people-to-spot-the-fake-page-cover.png:43c3c344027db81c4774741bc44f1b558d1d8364 static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-1.webp:b9e06dd5fb68eb737f87c4460217961ac18cd342 static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-2.webp:b7debd2f3763a4fae577d3401cb6db475b6a8d8a static/images/blog/stop-asking-people-to-spot-the-fake-page-visual-3.webp:438af901ba0874c2b195ac1d46c06826b49d8e53"
     steps:
       - name: Merge the approved pull request
         id: merge

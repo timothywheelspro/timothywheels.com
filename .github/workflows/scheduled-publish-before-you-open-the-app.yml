@@ -1,0 +1,103 @@
+name: Scheduled publish - Before You Open the App (PR #72)
+
+# Publishes one approved pull request at a set time, with nobody at the keyboard.
+# Fly turned this on by merging it; that merge is the approval to publish.
+# To stop it before the date: close PR #72, or delete this file.
+# It only merges PR #72 if the PR is still open and its changed files are
+# exactly the approved versions listed below. Otherwise it comments on the PR and stops.
+# Time: Thu Jan 14, 2027, 10:00 AM Eastern (cron is UTC; GitHub can start scheduled runs a few minutes late).
+
+on:
+  schedule:
+    - cron: "0 15 14 1 *"
+  workflow_dispatch: # run by hand to publish early
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # lets the catch-up step start pr-check.yml (gh workflow run)
+
+concurrency:
+  group: scheduled-publish-before-you-open-the-app
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: "72"
+      TARGET_DATE: "2027-01-14"
+      # Approved content: each changed file and its git blob hash when Fly approved it.
+      APPROVED_FILES: "content/blog/before-you-open-the-app.md:69547edb2f1515853c41185c4636a50c5f12ebea static/images/blog/before-you-open-the-app-before-you-open.webp:41ce011090e312e9cb5bb4ef1d245c24ff24ac99 static/images/blog/before-you-open-the-app-clip-poster.webp:649de4aca799529e73136984eb4efa5b799a0a37 static/images/blog/before-you-open-the-app-clip.mp4:6df80f189d1af1d37ca0a7863989152be5c32ba6 static/images/blog/before-you-open-the-app-cover.png:d0b137149245f826230ae24e63081206033714dd static/images/blog/before-you-open-the-app-research.webp:fff515c9a5aa31184bdd94670131dbeaa65e5295 static/images/blog/before-you-open-the-app-scene.webp:3b6086b7506484b93b6a78569c4c3b0fbdb8fb57"
+    steps:
+      - name: Merge the approved pull request
+        id: merge
+        run: |
+          set -euo pipefail
+          today="$(date -u +%Y-%m-%d)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$today" != "$TARGET_DATE" ]; then
+            echo "Not the publish date ($today, waiting for $TARGET_DATE). Nothing to do."
+            exit 0
+          fi
+          state="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state --jq .state)"
+          if [ "$state" != "OPEN" ]; then
+            echo "PR #$PR is $state. Nothing to publish."
+            exit 0
+          fi
+          expected="$(printf '%s' "$APPROVED_FILES" | tr ' ' '\n' | sort)"
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | .filename + ":" + .sha' | sort)"
+          if [ "$actual" != "$expected" ]; then
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish stopped: this PR's files changed after they were approved. Nothing was published. Merge by hand if the change is intended."
+            exit 1
+          fi
+          # main requires branches to be up to date. If main moved since the PR was
+          # last updated (for example, another scheduled post), bring the PR up to date,
+          # rerun the required checks on it, and wait for them to pass.
+          mstate="unknown"
+          for i in $(seq 1 6); do
+            mstate="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.mergeable_state // "unknown"')"
+            [ "$mstate" != "unknown" ] && break
+            sleep 5
+          done
+          if [ "$mstate" = "behind" ]; then
+            old="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/update-branch" -f expected_head_sha="$old" >/dev/null
+            new="$old"
+            for i in $(seq 1 36); do
+              new="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
+              [ "$new" != "$old" ] && break
+              sleep 5
+            done
+            if [ "$new" = "$old" ]; then
+              gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish stopped: this PR couldn't be brought up to date with main. Nothing was published. Merge it by hand when ready."
+              exit 1
+            fi
+            actual="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | .filename + ":" + .sha' | sort)"
+            if [ "$actual" != "$expected" ]; then
+              gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish stopped: after updating from main, this PR's files no longer match the approved versions. Nothing was published."
+              exit 1
+            fi
+            gh workflow run pr-check.yml --repo "$GITHUB_REPOSITORY" --ref "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefName --jq .headRefName)"
+            passed=""
+            for i in $(seq 1 60); do
+              ok="$(gh api "repos/$GITHUB_REPOSITORY/commits/$new/check-runs?per_page=100" --jq '[.check_runs[] | select((.name == "smoke" or .name == "Cloudflare Pages") and .conclusion == "success") | .name] | unique | length')"
+              if [ "$ok" = "2" ]; then passed=yes; break; fi
+              sleep 20
+            done
+            if [ -z "$passed" ]; then
+              gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish stopped: the checks didn't pass in time after updating this PR from main. Nothing was published. Merge it by hand once they're green."
+              exit 1
+            fi
+          fi
+          head="$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
+          if [ "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = "true" ]; then
+            gh pr ready "$PR" --repo "$GITHUB_REPOSITORY"
+          fi
+          if gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$head"; then
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Scheduled publish couldn't merge this PR at $(date -u +%H:%M) UTC (for example, main changed and the branch needs updating, or a required check is missing). Nothing was published. Merge it by hand when ready."
+            exit 1
+          fi

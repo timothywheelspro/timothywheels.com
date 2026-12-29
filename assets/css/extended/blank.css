@@ -822,6 +822,14 @@ Custom styles bundled with site assets.
   filter: grayscale(20%);
 }
 
+.home-hero__credit {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.home-hero__credit a { text-decoration: underline; }
+
 /* Book split layout */
 .home-book__split {
   display: grid;
