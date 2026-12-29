@@ -168,7 +168,7 @@ This article is adapted from an analytical report and subsequent visual communic
 
 - CISA (2022). *Implementing Phishing-Resistant MFA.*
 - FIDO Alliance. *Passkeys.* [fidoalliance.org/passkeys](https://fidoalliance.org/passkeys/)
-- Yubico. *Security Key C NFC*, $29 USD list price. Checked December 18, 2026; re-check December 30, 2026.
+- Yubico. *Security Key C NFC*, $29 USD list price. Checked December 18, 2026.
 - Wheels, T. I. (2026). ENGL216 analytical report and associated visual communication assignment, DeVry University.
 
 **About the author**
