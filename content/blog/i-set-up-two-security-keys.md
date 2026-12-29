@@ -24,6 +24,8 @@ So I set them up myself, with a stopwatch running and a camera going. One person
 
 I wanted to know what the report couldn't tell me: where does a regular person get stuck?
 
+{{< essay-video src="/images/blog/i-set-up-two-security-keys-cover.mp4" poster="/images/blog/i-set-up-two-security-keys-cover.png" maxwidth="100%" label="Animated chart, Plan for the surge. The first key climbs to 12:59, then the spare to about 2:51, computer sign-ins to about 3:10 and 1:46, and the phone to 5:26. Next, eight people at the same pace add up to about 3.5 hours: arithmetic, not a forecast. Last, on a phone, the sign-in starts first and the key goes last." >}}
+
 **What the clock said**
 
 | Step | Time (min:sec) |
