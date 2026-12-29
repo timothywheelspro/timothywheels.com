@@ -3,8 +3,8 @@ title: "I Set Up Two Security Keys. Here's What a Small Team Would Hit."
 author: "Timothy I. Wheels"
 slug: "i-set-up-two-security-keys"
 description: "One person, two security keys and a stopwatch. The first key took 12:59, the spare about three minutes. What that means before a small team tries it."
-date: 2027-01-12
-draft: true
+date: 2027-01-26
+draft: false
 layout: essay
 ghost: "SURGE"
 cover:
