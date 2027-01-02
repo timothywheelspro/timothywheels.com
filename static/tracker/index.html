@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Layer 0 Budget Tracker | Control Your World</title>
-  <meta name="description" content="Free budget spreadsheet that maps your survival floor: the monthly costs you can't skip. Download it for Excel, Numbers or LibreOffice, or copy it into Google Sheets.">
+  <meta name="description" content="Free budget tracker that maps your survival floor: the monthly costs you can't skip. Use it right on this page, with charts, or download the spreadsheet. Your numbers stay on your device.">
   <style>
     :root {
       --bg: #000000;
@@ -23,7 +23,7 @@
       min-height: 100vh;
     }
     .container {
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 3rem 1.5rem;
     }
@@ -104,16 +104,159 @@
     }
     .footer a { color: var(--accent); text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
+    /* ---------- on-screen tracker ---------- */
+    :root {
+      --c-learn: #00E5FF; --c-network: #7C4DFF; --c-tools: #FFB300;
+      --c-emergency: #00C853; --c-bet: #FF4081;
+      --line: #262626;
+    }
+    .privacy { font-size: 0.875rem; color: var(--text-muted); margin-top: -1rem; }
+    .panel { background: var(--bg-alt); border: 1px solid #222; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .panel h2 { margin-top: 0; }
+    .step { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.25rem; }
+    .field { display: grid; grid-template-columns: 1fr 150px; gap: 0.75rem; align-items: center; margin-bottom: 0.6rem; }
+    .field label { font-size: 0.95rem; }
+    .hint { font-size: 0.8rem; color: var(--text-muted); display: block; }
+    .money-input, .pct-input { display: flex; align-items: center; background: #0a0a0a; border: 1px solid #333; border-radius: 6px; padding: 0 0.5rem; }
+    .money-input span, .pct-input span { color: var(--text-muted); }
+    input[type=number] { width: 100%; background: transparent; border: 0; color: var(--text); font-size: 1rem; padding: 0.55rem 0.35rem; font-family: inherit; }
+    input[type=number]:focus { outline: none; }
+    .money-input:focus-within, .pct-input:focus-within { border-color: var(--accent); }
+    .estimate { display: flex; justify-content: space-between; border-top: 1px dashed #333; padding-top: 0.6rem; margin-top: 0.4rem; color: var(--text-muted); font-size: 0.9rem; }
+    .estimate strong { color: var(--text); }
+    .cost-row { display: grid; grid-template-columns: 1fr 150px 110px; gap: 0.75rem; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
+    .must { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+    .must input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+    .status { border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; border: 1px solid #333; background: #111; }
+    .status-word { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.04em; display: block; }
+    .status-stable { border-color: #00C853; background: rgba(0,200,83,0.10); } .status-stable .status-word { color: #00E676; }
+    .status-tight { border-color: #FFB300; background: rgba(255,179,0,0.10); } .status-tight .status-word { color: #FFC400; }
+    .status-gap { border-color: #FF5252; background: rgba(255,82,82,0.10); } .status-gap .status-word { color: #FF6E6E; }
+    .status-empty .status-word { color: var(--text-muted); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+    .kpi { background: #0a0a0a; border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem; }
+    .kpi span { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .kpi strong { font-size: 1.2rem; }
+    .kpi strong.neg { color: #FF6E6E; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 90px; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .bar-track { background: #1f1f1f; height: 14px; border-radius: 7px; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: 7px; transition: width 0.25s; }
+    .fill-income { background: var(--accent); } .fill-floor { background: #FFB300; } .fill-total { background: #9E9E9E; }
+    .bar-value { text-align: right; }
+    .gauge { margin-top: 1rem; }
+    .gauge-track { position: relative; background: #1f1f1f; height: 14px; border-radius: 7px; overflow: hidden; }
+    .gauge-fill { display: block; height: 100%; background: #00C853; transition: width 0.25s; }
+    .gauge-scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .split-wrap { display: grid; grid-template-columns: 170px 1fr; gap: 1.5rem; align-items: center; }
+    .donut { width: 160px; height: 160px; border-radius: 50%; position: relative; }
+    .donut-hole { position: absolute; inset: 28px; background: var(--bg-alt); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; }
+    .bucket-row { display: grid; grid-template-columns: 1fr 90px 80px; gap: 0.75rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+    .bucket-row output { text-align: right; }
+    .swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; margin-right: 0.4rem; vertical-align: -1px; }
+    .sw-learn { background: var(--c-learn); } .sw-network { background: var(--c-network); } .sw-tools { background: var(--c-tools); } .sw-emergency { background: var(--c-emergency); } .sw-bet { background: var(--c-bet); }
+    .cyw { color: var(--text-muted); font-size: 0.8rem; }
+    .check { font-size: 0.9rem; margin-top: 0.75rem; }
+    .check.ok { color: #00E676; } .check.warn { color: #FFC400; } .check.bad { color: #FF6E6E; font-weight: 700; }
+    .tool-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tool-btns button { background: transparent; color: var(--text); border: 1px solid #444; border-radius: 6px; padding: 0.5rem 0.9rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; }
+    .tool-btns button:hover { border-color: var(--accent); color: var(--accent); }
+    @media (max-width: 620px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .field { grid-template-columns: 1fr 130px; }
+      .cost-row { grid-template-columns: 1fr 120px; }
+      .cost-row .must { grid-column: 1 / -1; margin-top: -0.2rem; }
+      .split-wrap { grid-template-columns: 1fr; justify-items: center; }
+      .split-wrap > div:last-child { width: 100%; }
+      .bar-row { grid-template-columns: 90px 1fr 76px; }
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      .download-section, iframe, .tool-btns, .home-link, .footer { display: none; }
+      .panel, .kpi, .status { background: #fff; border-color: #999; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <a class="home-link" href="/">← timothywheels.com</a>
     <h1>Layer 0 Budget Tracker</h1>
-    <p class="tagline">A free spreadsheet to map your survival floor: the monthly costs you can't skip. Part of Control Your World (CYW).</p>
+    <p class="tagline">Map your survival floor: the monthly costs you can't skip. Then see whether your income covers them, and split what's left on purpose. Part of Control Your World (CYW).</p>
+    <p class="privacy">Free, no account. Your numbers are saved only in this browser on this device. Nothing you type is sent anywhere. After your first visit, it works offline.</p>
 
+    <div id="tracker-app">
+      <div class="tool-btns">
+        <button type="button" id="btn-example">Try example numbers</button>
+        <button type="button" id="btn-clear">Clear my numbers</button>
+        <button type="button" id="btn-print">Print or save as PDF</button>
+      </div>
+
+      <section class="panel" aria-labelledby="h-in">
+        <span class="step">Step 1</span>
+        <h2 id="h-in">Money coming in (monthly, after taxes)</h2>
+        <div class="field"><label for="in-takeHome">Job take-home pay<span class="hint">What lands in your account each month. Leave blank to use the estimate below.</span></label><span class="money-input"><span>$</span><input id="in-takeHome" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></div>
+        <div class="field"><label for="in-benefits">Benefits, support or other steady income</label><span class="money-input"><span>$</span><input id="in-benefits" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></div>
+        <div class="field"><label for="in-side">Side work / other income</label><span class="money-input"><span>$</span><input id="in-side" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></div>
+        <details>
+          <summary style="cursor:pointer;margin:0.75rem 0;color:var(--accent);font-size:0.9rem">Don't know your take-home pay? Estimate it here</summary>
+          <div class="field"><label for="in-hourly">Hourly pay rate</label><span class="money-input"><span>$</span><input id="in-hourly" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></div>
+          <div class="field"><label for="in-hours">Hours you work per week</label><span class="money-input"><input id="in-hours" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></div>
+          <div class="field"><label for="in-taxPct">Share taken out for taxes<span class="hint">A rough guess. Check a paystub.</span></label><span class="pct-input"><input id="in-taxPct" type="number" inputmode="decimal" min="0" max="60" step="1"><span>%</span></span></div>
+          <div class="estimate"><span>Estimated monthly take-home (rate × hours × 4.33 weeks, minus taxes)</span><strong id="out-estimate">$0.00</strong></div>
+        </details>
+        <p class="hint" id="out-job-note"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-out">
+        <span class="step">Step 2</span>
+        <h2 id="h-out">Money going out (monthly)</h2>
+        <p class="hint">Tick Must-pay for costs you'd have to pay even in a hard month. Those add up to your survival floor.</p>
+        <div id="cost-rows"></div>
+      </section>
+
+      <div id="status" class="status status-empty" role="status" aria-live="polite">
+        <span class="status-word" id="status-word">Enter your numbers</span>
+        <span id="status-text"></span>
+      </div>
+
+      <section class="panel" aria-labelledby="h-stand">
+        <span class="step">Step 3</span>
+        <h2 id="h-stand">Where you stand</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Income</span><strong id="out-income">$0</strong></div>
+          <div class="kpi"><span>Survival floor</span><strong id="out-floor">$0</strong></div>
+          <div class="kpi"><span>All costs</span><strong id="out-total">$0</strong></div>
+          <div class="kpi"><span>Monthly surplus</span><strong id="out-surplus">$0</strong></div>
+        </div>
+        <div id="chart-bars" aria-label="Income compared with your survival floor and all costs"></div>
+
+        <div class="field" style="margin-top:1.25rem"><label for="in-savings">Savings you could use in an emergency</label><span class="money-input"><span>$</span><input id="in-savings" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></div>
+        <div class="gauge">
+          <div class="estimate" style="border:0;padding:0"><span>Runway: months your savings cover must-pay costs if income stopped</span><strong id="runway-value"></strong></div>
+          <div class="gauge-track"><span class="gauge-fill" id="runway-fill"></span></div>
+          <div class="gauge-scale"><span>0</span><span>3 months</span><span>6 months</span></div>
+        </div>
+        <div class="field" style="margin-top:1.25rem"><label for="in-backup">Backup income you could start if your main income stopped<span class="hint">Monthly, like gig work or help from family.</span></label><span class="money-input"><span>$</span><input id="in-backup" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></span></div>
+        <div class="estimate" style="border:0;padding:0"><span>Backup income covers</span><strong id="backup-value"></strong></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-split">
+        <span class="step">Step 4</span>
+        <h2 id="h-split">Split your surplus on purpose</h2>
+        <p>Surplus to split: <strong id="out-split">$0</strong> a month. <span class="hint" id="split-note" style="display:inline"></span></p>
+        <div class="split-wrap">
+          <div class="donut" id="donut" role="img" aria-label="Share of surplus in each bucket"><div class="donut-hole" id="donut-center">100%</div></div>
+          <div>
+            <div id="bucket-rows"></div>
+            <p class="check" id="pct-check"></p>
+          </div>
+        </div>
+        <p class="hint">CYW calls these buckets VLANs, like lanes on a network. Change the percentages to fit your goals.</p>
+      </section>
+    </div>
+
+    <h2>Prefer a spreadsheet?</h2>
     <div class="download-section">
-      <p><strong>Free. No account with us, no paywall.</strong> Find your survival floor, see whether your income covers it, then split what's left on purpose.</p>
+      <p>The spreadsheet has the same math, plus a month-by-month growth log and a page for commitments and automatic payments. Keep it as your own file.</p>
       <div class="btn-row">
       <a href="/tracker/Layer0_Budget_Tracker_v2_2027-01-02.xlsx" class="download-btn" download>Download the spreadsheet (.xlsx)</a>
       <a href="https://docs.google.com/spreadsheets/d/1zf17XUt8M_yF40omcMfpt92uMOeivwXyQrq0bByXjwk/copy" class="download-btn secondary" rel="noopener noreferrer">Copy it into Google Sheets</a>
@@ -121,7 +264,7 @@
       <p class="note">The download opens in Excel, Numbers, LibreOffice or Google Sheets and works offline, with no sign-in. The Google Sheets button asks you to sign in to Google and make your own copy. Your numbers stay in your copy. Version 2, updated January 2, 2027.</p>
     </div>
 
-    <h2>What's inside</h2>
+    <h2>What's inside the spreadsheet</h2>
     <ul>
       <li><strong>Read Me</strong> — what the tracker does and how to use it (start here)</li>
       <li><strong>Layer 0 Baseline</strong> — income after taxes, costs, your survival floor, how many months your savings last, and a status line</li>
@@ -134,10 +277,10 @@
     <p>Most budget tools track spending. This one checks <strong>structure</strong>: whether your Layer 0, the survival layer, is stable before you spend on growth.</p>
     <ol>
       <li>Enter your monthly take-home pay. If you don't know it, the sheet estimates it from your hourly rate and hours.</li>
-      <li>Enter your costs and mark the ones you must pay with a Y. Those add up to your survival floor.</li>
-      <li>Read your status: STABLE, TIGHT, or GAP. If you're stable, split the surplus on the VLAN Allocation tab.</li>
+      <li>Enter your costs and mark the ones you must pay. Those add up to your survival floor.</li>
+      <li>Read your status: STABLE, TIGHT, or GAP. If you're stable, split the surplus into buckets.</li>
     </ol>
-    <p>Yellow cells are for typing. Everything else works itself out.</p>
+    <p>On this page you type in the boxes. In the spreadsheet, yellow cells are for typing and everything else works itself out.</p>
 
     <h2>Need help implementing?</h2>
     <p>Free tracker, paid implementation support:</p>
@@ -156,5 +299,6 @@
       <p>Control Your World. <a href="/">timothywheels.com</a> · <a href="https://timothywheels.substack.com">timothywheels.substack.com</a></p>
     </div>
   </div>
+  <script src="/tracker/layer0-tracker-app_v1.js" defer></script>
 </body>
 </html>
