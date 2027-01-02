@@ -26,6 +26,12 @@ What happens when we stop asking people to be perfect and start designing system
 
 This term, I wrote an analytical report for a technical writing course. The scenario involved a 40-person office still using text-message authentication codes. The recommendation was to transition to phishing-resistant security keys.
 
+The office in that report is hypothetical. The two keys in this video are mine.
+
+{{< essay-film id="watch-the-setup" src="/images/blog/two-security-keys-short.mp4" poster="/images/blog/two-security-keys-short-poster.jpg" captions="/images/blog/two-security-keys-short.vtt" label="Timothy Wheels times the setup of two YubiKey 5C NFC security keys. On screen: the first key took 12:59, retries included. The spare took about 3 minutes. Both keys signed in on a Mac, and the phone sign-in worked after a few tries. 5 of 5 steps worked, 26:12 on the clock." caption="Two keys, one stopwatch, 38 seconds. One person, one account. I bought these myself, and nobody sponsored this." >}}
+Why'd I buy two of these? I paid for 'em out of pocket. That seal? My back pocket did that. So I put a clock on it. Could I do both in thirty minutes? I plug one in. My Mac's asking me about a keyboard. First one took almost thirteen minutes. Now, say I lose it. Can I get back in with the spare? Yep. That's why I bought two. Took a few tries on my iPhone.
+{{< /essay-film >}}
+
 My next assignment was to communicate that recommendation through three different visuals.
 
 Once the report turned into pictures, I could see the purpose each picture served and which audience it was for.
@@ -114,6 +120,8 @@ These estimates exclude taxes, shipping, implementation labor, training, licensi
 
 I bought two YubiKey 5C NFC keys myself, a pricier model than the one this estimate uses.
 
+*Update, January 2027: I've since set up both keys with a stopwatch running. [Watch the 38-second video](#watch-the-setup). The full write-up is coming January 26.*
+
 The pilot limits the initial financial commitment while giving leadership an opportunity to evaluate whether the remaining investment is justified.
 
 **Recovery is part of the design**
@@ -139,6 +147,8 @@ Your payroll platform. Your bank portal. Your administrative email. Your domain 
 Whatever those five accounts are for you, find out who controls them, how they sign in and what happens when they lose access.
 
 That list is the starting point for your pilot.
+
+[Print the five-account worksheet (PDF)](/downloads/frameworks/five-account-worksheet.pdf). It's one page, and it's free. Keep passwords, PINs and codes off it.
 
 You don't have to protect everything at once. Start with what would hurt most if compromised. Establish your checks, test the proposed safeguards and widen the circle when the evidence supports it.
 
@@ -166,9 +176,9 @@ This article is adapted from an analytical report and subsequent visual communic
 
 **References and context**
 
-- CISA (2022). *Implementing Phishing-Resistant MFA.*
+- CISA (2022). [*Implementing Phishing-Resistant MFA*](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf).
 - FIDO Alliance. *Passkeys.* [fidoalliance.org/passkeys](https://fidoalliance.org/passkeys/)
-- Yubico. *Security Key C NFC*, $29 USD list price. Checked December 18, 2026.
+- Yubico. [*Security Key C NFC*](https://www.yubico.com/product/security-key-c-nfc-by-yubico-black/), $29 USD list price. Checked December 18, 2026.
 - Wheels, T. I. (2026). ENGL216 analytical report and associated visual communication assignment, DeVry University.
 
 **About the author**
