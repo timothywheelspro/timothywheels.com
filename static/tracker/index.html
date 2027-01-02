@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Layer 0 Budget Tracker | Control Your World</title>
-  <meta name="description" content="Free spreadsheet template for architecting your survival floor, VLAN resource allocation, and prescribed economics. CYW framework.">
+  <meta name="description" content="Free budget spreadsheet that maps your survival floor: the monthly costs you can't skip. Download it for Excel, Numbers or LibreOffice, or copy it into Google Sheets.">
   <style>
     :root {
       --bg: #000000;
@@ -59,6 +59,25 @@
     }
     .download-btn:hover { opacity: 0.9; }
     .download-btn::before { content: "→ "; }
+    .download-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      margin-left: 0.5rem;
+    }
+    .home-link {
+      display: inline-block;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+    .home-link:hover { color: var(--accent); }
+    ol { padding-left: 1.25rem; margin: 1rem 0; }
+    @media (max-width: 520px) {
+      .download-btn { display: block; text-align: center; }
+      .download-btn.secondary { margin-left: 0; }
+    }
     .note {
       font-size: 0.875rem;
       color: var(--text-muted);
@@ -89,26 +108,34 @@
 </head>
 <body>
   <div class="container">
+    <a class="home-link" href="/">← timothywheels.com</a>
     <h1>Layer 0 Budget Tracker</h1>
-    <p class="tagline">Control Your World — Prescribed economics for your survival floor</p>
+    <p class="tagline">A free spreadsheet to map your survival floor: the monthly costs you can't skip. Part of Control Your World (CYW).</p>
 
     <div class="download-section">
-      <p><strong>Free spreadsheet template — no signup, no paywall.</strong> Map your survival floor, allocate surplus by rule, and track prescribed economics.</p>
-      <a href="https://docs.google.com/spreadsheets/d/1kDUh2pCS9EDSgNVBXN-0F3FRcl4mhqLN/copy" class="download-btn" rel="noopener noreferrer">Download Layer 0 Budget Tracker</a>
-      <p class="note">Opens in Google Sheets and prompts you to "Make a copy." Works best on desktop or the Google Sheets app.</p>
+      <p><strong>Free. No account with us, no paywall.</strong> Find your survival floor, see whether your income covers it, then split what's left on purpose.</p>
+      <a href="/tracker/Layer0_Budget_Tracker_v2_2027-01-02.xlsx" class="download-btn" download>Download the spreadsheet (.xlsx)</a>
+      <a href="https://docs.google.com/spreadsheets/d/1zf17XUt8M_yF40omcMfpt92uMOeivwXyQrq0bByXjwk/copy" class="download-btn secondary" rel="noopener noreferrer">Copy it into Google Sheets</a>
+      <p class="note">The download opens in Excel, Numbers, LibreOffice or Google Sheets and works offline, with no sign-in. The Google Sheets button asks you to sign in to Google and make your own copy. Your numbers stay in your copy. Version 2, updated January 2, 2027.</p>
     </div>
 
     <h2>What's inside</h2>
     <ul>
-      <li><strong>Read Me</strong> — CYW philosophy and usage guide (start here)</li>
-      <li><strong>Layer 0 Baseline</strong> — Survival floor, income vs. costs, runway</li>
-      <li><strong>VLAN Resource Allocation</strong> — Prescribe where surplus goes</li>
-      <li><strong>Prescribed Economics</strong> — Variable A/B/C metrics and compounding check</li>
-      <li><strong>Forcing Functions</strong> — Commitments that survive when motivation fails</li>
+      <li><strong>Read Me</strong> — what the tracker does and how to use it (start here)</li>
+      <li><strong>Layer 0 Baseline</strong> — income after taxes, costs, your survival floor, how many months your savings last, and a status line</li>
+      <li><strong>VLAN Allocation</strong> — split any surplus into buckets by percentage, with a check that they add up to 100%</li>
+      <li><strong>Prescribed Economics</strong> (optional) — a month-by-month log of whether your growth work is paying off</li>
+      <li><strong>Forcing Functions</strong> — promises, automatic payments, emergency fund and backup income that keep you steady when motivation drops</li>
     </ul>
 
     <h2>How it works</h2>
-    <p>Most budget tools track spending. This one tracks <strong>structure</strong>—whether your Layer 0 (survival) is stable before you optimize for growth. Customize the percentages, enter your numbers, and run your own system.</p>
+    <p>Most budget tools track spending. This one checks <strong>structure</strong>: whether your Layer 0, the survival layer, is stable before you spend on growth.</p>
+    <ol>
+      <li>Enter your monthly take-home pay. If you don't know it, the sheet estimates it from your hourly rate and hours.</li>
+      <li>Enter your costs and mark the ones you must pay with a Y. Those add up to your survival floor.</li>
+      <li>Read your status: STABLE, TIGHT, or GAP. If you're stable, split the surplus on the VLAN Allocation tab.</li>
+    </ol>
+    <p>Yellow cells are for typing. Everything else works itself out.</p>
 
     <h2>Need help implementing?</h2>
     <p>Free tracker, paid implementation support:</p>
@@ -119,12 +146,12 @@
     </ul>
     <p><a href="mailto:timothy@contruil.com">Contact</a> for availability and pricing.</p>
 
-    <h2>Weekly Layer 0 insights</h2>
+    <h2>Layer 0 insights by email</h2>
     <p>Framework updates, prescribed economics, and clarity architecture — delivered to your inbox. No spam. Unsubscribe anytime.</p>
     <iframe src="https://timothywheels.substack.com/embed" width="100%" height="200" style="border:1px solid #333; background:var(--bg-alt); border-radius:6px; max-width:480px;" frameborder="0" scrolling="no"></iframe>
 
     <div class="footer">
-      <p>Control Your World. <a href="https://timothywheels.substack.com">timothywheels.substack.com</a></p>
+      <p>Control Your World. <a href="/">timothywheels.com</a> · <a href="https://timothywheels.substack.com">timothywheels.substack.com</a></p>
     </div>
   </div>
 </body>
