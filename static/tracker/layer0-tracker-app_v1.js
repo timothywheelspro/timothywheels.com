@@ -180,7 +180,8 @@
     var r = compute(state);
 
     $("out-estimate").textContent = money2.format(r.estimate);
-    $("out-job-note").textContent = r.usingEstimate ? "Using the estimate above." : "Using the take-home pay you typed.";
+    $("out-job-note").textContent = !r.usingEstimate ? "Using the take-home pay you typed."
+      : r.estimate > 0 ? "Using your estimated take-home pay of " + money.format(r.estimate) + "." : "";
 
     var st = STATUS_TEXT[r.status];
     var badge = $("status");
