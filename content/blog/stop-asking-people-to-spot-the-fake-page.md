@@ -114,6 +114,8 @@ These estimates exclude taxes, shipping, implementation labor, training, licensi
 
 I bought two YubiKey 5C NFC keys myself, a pricier model than the one this estimate uses.
 
+*Update, January 2027: I've since set up both keys with a stopwatch running. The full write-up is coming January 26.*
+
 The pilot limits the initial financial commitment while giving leadership an opportunity to evaluate whether the remaining investment is justified.
 
 **Recovery is part of the design**
@@ -139,6 +141,8 @@ Your payroll platform. Your bank portal. Your administrative email. Your domain 
 Whatever those five accounts are for you, find out who controls them, how they sign in and what happens when they lose access.
 
 That list is the starting point for your pilot.
+
+[Print the five-account worksheet (PDF)](/downloads/frameworks/five-account-worksheet.pdf). It's one page, and it's free. Keep passwords, PINs and codes off it.
 
 You don't have to protect everything at once. Start with what would hurt most if compromised. Establish your checks, test the proposed safeguards and widen the circle when the evidence supports it.
 
@@ -166,9 +170,9 @@ This article is adapted from an analytical report and subsequent visual communic
 
 **References and context**
 
-- CISA (2022). *Implementing Phishing-Resistant MFA.*
+- CISA (2022). [*Implementing Phishing-Resistant MFA*](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf).
 - FIDO Alliance. *Passkeys.* [fidoalliance.org/passkeys](https://fidoalliance.org/passkeys/)
-- Yubico. *Security Key C NFC*, $29 USD list price. Checked December 18, 2026.
+- Yubico. [*Security Key C NFC*](https://www.yubico.com/product/security-key-c-nfc-by-yubico-black/), $29 USD list price. Checked December 18, 2026.
 - Wheels, T. I. (2026). ENGL216 analytical report and associated visual communication assignment, DeVry University.
 
 **About the author**
