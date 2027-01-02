@@ -1,0 +1,18 @@
+{{- /*
+  essay-film: a video with sound. Plays only when the reader presses play. For short silent loops use essay-video.
+  Usage in a post (the inner text is the transcript):
+    {{< essay-film id="watch" src="/images/blog/x.mp4" poster="/images/blog/x.jpg" captions="/images/blog/x.vtt" label="What the video shows" caption="Text under it" >}}Transcript{{< /essay-film >}}
+  Optional: width="720" height="1280" (default, 9:16)  maxwidth="360px" (default)
+*/ -}}
+{{- $max := .Get "maxwidth" | default "360px" -}}
+<figure class="essay-film"{{ with .Get "id" }} id="{{ . }}"{{ end }} style="margin:2rem auto;max-width:{{ $max }};scroll-margin-top:5rem;">
+  <video src="{{ .Get "src" | relURL }}"{{ with .Get "poster" }} poster="{{ . | relURL }}"{{ end }} width="{{ .Get "width" | default "720" }}" height="{{ .Get "height" | default "1280" }}" controls playsinline preload="metadata" aria-label="{{ .Get "label" | default "Video" }}" style="width:100%;height:auto;display:block;border-radius:6px;">
+    {{- with .Get "captions" }}<track kind="captions" src="{{ . | relURL }}" srclang="en" label="English" default>{{ end -}}
+  </video>
+  {{- with .Get "caption" }}
+  <figcaption style="text-align:center;font-size:0.85em;opacity:0.8;margin-top:0.5rem;">{{ . }}</figcaption>
+  {{- end }}
+  {{- with .Inner | strings.TrimSpace }}
+  <details style="font-size:0.9em;margin-top:0.75rem;"><summary style="cursor:pointer;">Read the transcript</summary>{{ . | markdownify }}</details>
+  {{- end }}
+</figure>
